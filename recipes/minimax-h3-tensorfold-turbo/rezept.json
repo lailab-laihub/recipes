@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "video-minimax-h3-tf-turbo",
+  "version": "2026.12.17",
+  "anzeigename": "MiniMax H3 Video + Audio (TensorFold CUDA Turbo FastH3 8-Step NVFP4+VSA)",
+  "faehigkeiten": [
+    {
+      "name": "video.erzeugen",
+      "sprachen": [
+        "de",
+        "en"
+      ]
+    }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "lab-minimax-h3-tensorfold@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": "openai-videos",
+    "gesundheit": {
+      "pfad": "/health",
+      "zeit_s": 300
+    },
+    "parameter": {
+      "arm": "turbo-fasth3",
+      "steps": 8,
+      "cfg": 1.0,
+      "sparse": "vsa-10pct",
+      "sequential": false
+    },
+    "lizenz": {
+      "name": "Apache-2.0 (mit Teilen unter MIT)",
+      "gewerblich": true,
+      "quelle": "lailab-laihub/TensorFold (Basis: ashhart/TensorFold)"
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": {
+        "ruhe_gib": 33,
+        "spitze_gib": 40
+      },
+      "gemessen": "2026-12-17"
+    }
+  ],
+  "quellen": [
+    {
+      "rolle": "modell",
+      "hf": "FastVideo/FastVideo-FastH3-8-Step-V2-NVFP4-Comfy",
+      "revision": "994a40beb8c8f15739e4f0fad96aec101bb7123c",
+      "sha256": "8f0601d4db5908be9ca83570de896102057402f6b4e0631ec06be861128f64c7"
+    },
+    {
+      "rolle": "tokenizer",
+      "hf": "MiniMaxAI/MiniMax-H3",
+      "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+      "sha256": "5404e89531b788634b86005978c809fa1d808e654965405de2b2b48e8d441c21"
+    }
+  ],
+  "lizenz": {
+    "name": "MiniMax H3 Community License Agreement",
+    "gewerblich": false,
+    "annahme_noetig": true,
+    "quelle": "MiniMaxAI/MiniMax-H3",
+    "text_sha256": "59b99642b95ea21630e311198ddbfffbfe05aadba0c2f5d884cbdf4efcc90f44"
+  }
+}

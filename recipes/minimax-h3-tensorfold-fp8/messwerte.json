@@ -1,0 +1,31 @@
+{
+  "rezept": "video-minimax-h3-tf-fp8",
+  "stand": "gemessen",
+  "kennwerte": {
+    "laden_s": 24.5,
+    "speicher_ruhe_gib": 38.0,
+    "s_je_video": 173.2
+  },
+  "speicher_hinweis": "Warm-residenter Zero-Python-Server: FP8-E4M3-DiT (19,56 GiB, −68,4 % vs. PyTorch 61,81 GiB) + Qwen3-VL-32B NVFP4-AWQ TE + Vision (14,60 GiB) + Video/Audio-VAE bleiben gemeinsam im Speicher (~38 GiB Ruhe, ~46 GiB Spitze). 768x448 (73f, 25 Steps CFG 3,5) warm in 173,2 s (1,50× vs. BF16); 1344x768 5s 1-Step 30,99 s vs. PyTorch 44,26 s (1,43×); out_v_cos=0,9916.",
+  "messungen": [
+    {
+      "datum": "2026-12-17",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121a, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "arm": "fp8",
+        "steps": 25,
+        "cfg": 3.5,
+        "sequential": false,
+        "resolution": "768x448",
+        "frames": 73,
+        "fps": 24,
+        "audio": "32kHz Stereo AAC"
+      },
+      "ergebnisse": {
+        "laden_s": 24.5,
+        "speicher_ruhe_gib": 38.0,
+        "s_je_video": 173.2
+      }
+    }
+  ]
+}

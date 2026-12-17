@@ -1,0 +1,31 @@
+{
+  "rezept": "video-minimax-h3-tf-bf16",
+  "stand": "gemessen",
+  "kennwerte": {
+    "laden_s": 23.4,
+    "speicher_ruhe_gib": 39.0,
+    "s_je_video": 259.7
+  },
+  "speicher_hinweis": "Verlustfreies BF16 (50-Layer FL2VA DiT 37,50 GiB per mmap-AdaLN, −39,3 % ggü. PyTorch 61,81 GiB; Qwen3-VL-32B BF16 TE 47,96 GiB sequenziell geladen/entladen; FP16 Video VAE + FP32 Audio VAE). 768x448 (73f = 3,04 s, 25 Steps CFG 3,5) warm in 259,7 s; 1344x768 5s 1-Step 47,05 s; 0 s JIT.",
+  "messungen": [
+    {
+      "datum": "2026-12-17",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121a, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "arm": "lossless",
+        "steps": 25,
+        "cfg": 3.5,
+        "sequential": true,
+        "resolution": "768x448",
+        "frames": 73,
+        "fps": 24,
+        "audio": "32kHz Stereo AAC"
+      },
+      "ergebnisse": {
+        "laden_s": 23.4,
+        "speicher_ruhe_gib": 39.0,
+        "s_je_video": 259.7
+      }
+    }
+  ]
+}

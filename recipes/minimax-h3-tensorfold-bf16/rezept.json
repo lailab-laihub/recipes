@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "video-minimax-h3-tf-bf16",
+  "version": "2026.12.17",
+  "anzeigename": "MiniMax H3 Video + Audio (TensorFold CUDA BF16 Lossless)",
+  "faehigkeiten": [
+    {
+      "name": "video.erzeugen",
+      "sprachen": [
+        "de",
+        "en"
+      ]
+    }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "lab-minimax-h3-tensorfold@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": "openai-videos",
+    "gesundheit": {
+      "pfad": "/health",
+      "zeit_s": 300
+    },
+    "parameter": {
+      "arm": "lossless",
+      "steps": 25,
+      "cfg": 3.5,
+      "sequential": true
+    },
+    "lizenz": {
+      "name": "Apache-2.0 (mit Teilen unter MIT)",
+      "gewerblich": true,
+      "quelle": "lailab-laihub/TensorFold (Basis: ashhart/TensorFold)"
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": {
+        "ruhe_gib": 48,
+        "spitze_gib": 58
+      },
+      "gemessen": "2026-12-17"
+    }
+  ],
+  "quellen": [
+    {
+      "rolle": "modell",
+      "hf": "Comfy-Org/MiniMax-H3",
+      "revision": "4b53a35191437de05370da548e59aeabe2a5a09a",
+      "sha256": "6ab1d01c2a3c5a3dcf3df6c5dfc1766fad077bf42aad839f8d89deef4e84d67d"
+    },
+    {
+      "rolle": "tokenizer",
+      "hf": "MiniMaxAI/MiniMax-H3",
+      "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+      "sha256": "5404e89531b788634b86005978c809fa1d808e654965405de2b2b48e8d441c21"
+    }
+  ],
+  "lizenz": {
+    "name": "MiniMax H3 Community License Agreement",
+    "gewerblich": false,
+    "annahme_noetig": true,
+    "quelle": "MiniMaxAI/MiniMax-H3",
+    "text_sha256": "59b99642b95ea21630e311198ddbfffbfe05aadba0c2f5d884cbdf4efcc90f44"
+  }
+}

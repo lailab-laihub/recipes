@@ -1,0 +1,51 @@
+{
+  "name": "MiniMax H3 Video + Audio (TensorFold CUDA FP8 + MXFP8)",
+  "art": "video",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Reiner Zig/CUDA-Container ohne Python: 50-Layer MiniMax-H3 DiT beim Laden per cublasLt in FP8 E4M3 (19,56 GiB, −68,4 % vs. PyTorch) + sm_121a-MXFP8-FlashAttention-2 + NVFP4-AWQ Qwen3-VL-32B TE (86 ms). Alle 5 Netze bleiben gleichzeitig warm im Speicher (~38 GiB), 1,50× schneller als BF16 (173,2 s @ 768x448 25-Step CFG 3,5) bei gestochen scharfer Qualität ohne Korn.",
+  "engine": {
+    "name": "TensorFold CUDA (Zig/CUDA nativ, 0 s JIT)",
+    "abbild_hinweis": "Das Abbild kompiliert start.sh direkt aus lailab-laihub/TensorFold (91012c5) für sm_121a; kein Python, kein PyTorch, 0 s JIT.",
+    "bau": {
+      "quelle": "https://github.com/lailab-laihub/TensorFold",
+      "commit": "91012c57215727f44760432e535a58a4ae2cf4ce",
+      "basis": "nvidia/cuda:13.0.1-runtime-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "basis": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+    "hinweis": "Nutzt dieselbe unveränderte FL2VA-BF16-Gewichtsdatei wie das Lossless-Rezept und quantisiert alle 50 DiT-Layer beim Laden in 4,7 s nach FP8 E4M3 (cublasLt) plus sm_121a-MXFP8-FA2. Vermeidet das Rauschen von unkalibriertem 4-Bit-RTN komplett."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell MiniMax H3 (Video + Audio FL2VA / FastH3 Gewichte & Tokenizer)",
+      "lizenz": "MiniMax H3 Community License Agreement (gebietsbeschränkt: EU, UK, Republik Korea und USA ausgeschlossen ohne separate Freigabe über api@minimax.io; kommerzielle Grenze 20 Mio. USD/Jahr; NOTICE-Pflicht)",
+      "link": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE",
+      "annahme": "nötig"
+    },
+    {
+      "bestandteil": "Text-Encoder Qwen3-VL-32B (MiniMax-H3 Checkpoint)",
+      "lizenz": "Apache-2.0 (Basis Qwen3-VL-32B) / MiniMax H3 Community License (Finetune)",
+      "link": "https://huggingface.co/Comfy-Org/MiniMax-H3/tree/4b53a35191437de05370da548e59aeabe2a5a09a",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "TensorFold Engine (lailab-laihub/TensorFold Fork)",
+      "lizenz": "Apache-2.0 (mit Teilen unter MIT)",
+      "link": "https://github.com/lailab-laihub/TensorFold/commit/91012c57215727f44760432e535a58a4ae2cf4ce",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04 & FFmpeg",
+      "lizenz": "NVIDIA CUDA EULA / LGPL-2.1+ (FFmpeg)",
+      "link": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/",
+      "annahme": "mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "rezept": "nextgen Lab — MiniMax H3 Video + Audio (TensorFold CUDA FP8 + MXFP8) (sm_121a)",
+    "quelle": "https://github.com/lailab-laihub/TensorFold",
+    "commit": "91012c57215727f44760432e535a58a4ae2cf4ce",
+    "lizenz": "Apache-2.0"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "MiniMax H3 Video + Audio (TensorFold CUDA Turbo 8-Step)",
+  "art": "video",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Reiner Zig/CUDA-Container ohne Python mit QAT-kalibriertem FastH3 8-Step V2 NVFP4 (12,68 GiB DiT, 2,38 s Laden, 0,2 s AdaLN) + sm_121a-MXFP8 10%-VSA-Sparse-Attention (bitgenau 1,0000 bei 100%) + NVFP4-AWQ Qwen3-VL-32B TE (86 ms). Generiert 5,17 s Video + 32-kHz-Stereo-Audio warm in 49,5 s (768x448) bzw. 168,9 s in vollem 1344x768-HD (26,6× schneller als PyTorch BF16 50-Step CFG) bei 32,15 GiB residentem Speicher.",
+  "engine": {
+    "name": "TensorFold CUDA (Zig/CUDA nativ, 0 s JIT)",
+    "abbild_hinweis": "Das Abbild kompiliert start.sh direkt aus lailab-laihub/TensorFold (91012c5) für sm_121a; kein Python, kein PyTorch, 0 s JIT.",
+    "bau": {
+      "quelle": "https://github.com/lailab-laihub/TensorFold",
+      "commit": "91012c57215727f44760432e535a58a4ae2cf4ce",
+      "basis": "nvidia/cuda:13.0.1-runtime-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "basis": "https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2-NVFP4-Comfy",
+    "hinweis": "QAT-kalibriertes FastVideo FastH3 8-Step V2 Pruned NVFP4 mit res_multistep-Sampler (CFG=1,0) und sm_121a-MXFP8 10%-VSA-Sparse-Attention (ab Schritt 2; Schritt 1 dicht). Klarer Qualitäts- und Kaltstart-Sieger gegenüber 4-Step-LoRA."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell MiniMax H3 (Video + Audio FL2VA / FastH3 Gewichte & Tokenizer)",
+      "lizenz": "MiniMax H3 Community License Agreement (gebietsbeschränkt: EU, UK, Republik Korea und USA ausgeschlossen ohne separate Freigabe über api@minimax.io; kommerzielle Grenze 20 Mio. USD/Jahr; NOTICE-Pflicht)",
+      "link": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE",
+      "annahme": "nötig"
+    },
+    {
+      "bestandteil": "Text-Encoder Qwen3-VL-32B (MiniMax-H3 Checkpoint)",
+      "lizenz": "Apache-2.0 (Basis Qwen3-VL-32B) / MiniMax H3 Community License (Finetune)",
+      "link": "https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2-NVFP4-Comfy/tree/994a40beb8c8f15739e4f0fad96aec101bb7123c",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "TensorFold Engine (lailab-laihub/TensorFold Fork)",
+      "lizenz": "Apache-2.0 (mit Teilen unter MIT)",
+      "link": "https://github.com/lailab-laihub/TensorFold/commit/91012c57215727f44760432e535a58a4ae2cf4ce",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04 & FFmpeg",
+      "lizenz": "NVIDIA CUDA EULA / LGPL-2.1+ (FFmpeg)",
+      "link": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/",
+      "annahme": "mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "rezept": "nextgen Lab — MiniMax H3 Video + Audio (TensorFold CUDA Turbo 8-Step) (sm_121a)",
+    "quelle": "https://github.com/lailab-laihub/TensorFold",
+    "commit": "91012c57215727f44760432e535a58a4ae2cf4ce",
+    "lizenz": "Apache-2.0"
+  }
+}

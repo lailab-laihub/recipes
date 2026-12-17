@@ -8,7 +8,7 @@ Open-source launchers, Dockerfiles, pinned Hugging Face revisions, SHA-256 check
 - **Optimized Native CUDA Engine Fork (`sm_121`):** https://github.com/lailab-laihub/TensorFold
 - **Safety First:** Every launcher supports `DRY_RUN=1` (inspect changes & licenses) and `CHECK_ACCESS=1` (verify Hugging Face access without downloading weights).
 
-## Published Recipes (21)
+## Published Recipes (24)
 
 ### Image
 
@@ -59,6 +59,9 @@ Open-source launchers, Dockerfiles, pinned Hugging Face revisions, SHA-256 check
 
 | Model | Quality | Engine | Needed / Peak RAM | Recipe (`GitHub`) | Live Model Card |
 | --- | --- | --- | --- | --- | --- |
+| **MiniMax H3 Video + Audio** | Lossless | TensorFold | — | [`recipes/minimax-h3-tensorfold-bf16`](./recipes/minimax-h3-tensorfold-bf16/) (`2026.12.17`) | [`lai-lab.net`](https://lai-lab.net/models/minimax-h3-tensorfold-bf16/) |
+| **MiniMax H3 Video + Audio** | FP8 | TensorFold | — | [`recipes/minimax-h3-tensorfold-fp8`](./recipes/minimax-h3-tensorfold-fp8/) (`2026.12.17`) | [`lai-lab.net`](https://lai-lab.net/models/minimax-h3-tensorfold-fp8/) |
+| **MiniMax H3 Video + Audio** | Turbo | TensorFold | — | [`recipes/minimax-h3-tensorfold-turbo`](./recipes/minimax-h3-tensorfold-turbo/) (`2026.12.17`) | [`lai-lab.net`](https://lai-lab.net/models/minimax-h3-tensorfold-turbo/) |
 | **Wan-AI Wan2.1 T2V 14B** | — | comfyui | — | [`recipes/video-wan-2-1`](./recipes/video-wan-2-1/) (`2026.12.14`) | — |
 
 ## Quick Start

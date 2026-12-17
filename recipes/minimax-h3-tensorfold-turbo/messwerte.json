@@ -1,0 +1,52 @@
+{
+  "rezept": "video-minimax-h3-tf-turbo",
+  "stand": "gemessen",
+  "kennwerte": {
+    "laden_s": 20.56,
+    "speicher_ruhe_gib": 32.15,
+    "s_je_video": 49.52
+  },
+  "speicher_hinweis": "Live gemessener Zero-Python-HTTP-Server (tf-h3-video serve --arm turbo-fasth3): 32,15 GiB resident (alle 5 Netze inkl. Vision-Tower & I2V-Encoder), 20,56 s Kaltstart bis /health 200 OK. Warm-Zeiten: 8,13 s (22f Probe), 49,52 s (768x448 5,17 s T2VA), 52,85 s (768x448 5,17 s I2VA mit Bild+Bellen), 168,94 s (1344x768 5,17 s HD = 26,6× vs. PyTorch BF16 50-Step CFG).",
+  "messungen": [
+    {
+      "datum": "2026-12-17",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121a, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "arm": "turbo-fasth3",
+        "steps": 8,
+        "cfg": 1.0,
+        "sparse": "vsa-10pct",
+        "sequential": false,
+        "resolution": "768x448",
+        "frames": 124,
+        "fps": 24,
+        "audio": "32kHz Stereo AAC"
+      },
+      "ergebnisse": {
+        "laden_s": 20.56,
+        "speicher_ruhe_gib": 32.15,
+        "s_je_video": 49.52
+      }
+    },
+    {
+      "datum": "2026-12-17",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121a, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "arm": "turbo-fasth3",
+        "steps": 8,
+        "cfg": 1.0,
+        "sparse": "vsa-10pct",
+        "sequential": false,
+        "resolution": "1344x768",
+        "frames": 124,
+        "fps": 24,
+        "audio": "32kHz Stereo AAC"
+      },
+      "ergebnisse": {
+        "laden_s": 20.56,
+        "speicher_ruhe_gib": 32.15,
+        "s_je_video": 168.94
+      }
+    }
+  ]
+}
