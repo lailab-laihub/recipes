@@ -1,0 +1,14 @@
+{
+  "rezept": "bild-flux-schnell",
+  "stand": "nicht gemessen",
+  "messungen": [],
+  "kennwerte": {
+    "laden_s": "nicht gemessen",
+    "speicher_ruhe_gib": "nicht gemessen",
+    "speicher_spitze_gib": "nicht gemessen",
+    "s_je_bild": "nicht gemessen",
+    "tokens_je_s": "nicht anwendbar",
+    "ttft_s": "nicht anwendbar"
+  },
+  "speicher_hinweis": "Speicher 34 GiB in Ruhe und 40 GiB Spitze sind eine Schätzung aus der Größe der Dateien (FLUX.1 schnell und Bild-VAE 22,5 GiB, CLIP-L und T5-XXL in FP16 9,3 GiB), nicht gemessen. Der Messlauf folgt im Spark-Fenster."
+}

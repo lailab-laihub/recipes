@@ -1,0 +1,45 @@
+{
+  "name": "Ideogram 4.6 dev (optimiert für DGX Spark)",
+  "art": "bild",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "9,3-Mrd.-DiT mit Qwen3-VL-8B-Textkodierer und Flux.2-VAE für präzise Typografie und konsistente Mehrschritt-Bildbearbeitung. Produktions-Container mit direktem GPU-Safetensors-Loader (~6 s), maskenfreiem FlashAttention, gehoistetem Conditioning, Blackwell-FP8/NVFP4-Tensor-Cores (scaled_mm) sowie optionalem vLLM-Magic-Prompt-Sidecar (PRECISION=fp8|nvfp4|bf16). Die reine Zig/CUDA-Engine ist separat als bild-ideogram-4-6-tensorfold verfügbar.",
+  "engine": {
+    "name": "PyTorch 2.15 + ideogram4.6 (Direct CUDA + Triton NVFP4)",
+    "abbild_hinweis": "Das Abbild baut start.sh beim ersten Start auf dem Gerät selbst aus ideogram-oss/ideogram4.6 (mit python3.12-dev für torch.compile); ein eigener Bau erhält seinen eigenen Digest. Für den nativen Zig/CUDA-Container ohne Python siehe bild-ideogram-4-6-tensorfold.",
+    "bau": {
+      "quelle": "https://github.com/ideogram-oss/ideogram4.6",
+      "commit": "8d4685de27e2ba222dee8c757842c923f4cbb67d",
+      "basis": "nvidia/cuda:13.0.1-runtime-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "basis": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+    "hinweis": "Gated Modell auf Hugging Face: Lizenz vorab auf der Modellkarte akzeptieren und mit HF_TOKEN laden. Im Container startet der Standard im optimierten FP8-Modus (~25 GiB CUDA Peak, ~12,2 s T2I / ~14,8 s Edit); PRECISION=nvfp4 erreicht ~10,2 s / ~12,7 s (~25,6 GiB) und PRECISION=bf16 läuft komplett verlustfrei (~39,2 GiB CUDA, ~16,7 s / ~21,0 s)."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell Ideogram 4.6 dev",
+      "lizenz": "Ideogram 4.6 Non-Commercial License Agreement (nicht-kommerziell sowie kommerziell nur unter 1 Mio. USD Jahresumsatz; kein Hosting-/API-Weiterverkauf ohne Vertrag)",
+      "link": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev/blob/3293483fef40536b15b2edbb9696ecb870432493/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL",
+      "annahme": "nötig"
+    },
+    {
+      "bestandteil": "Inferenzcode ideogram-oss/ideogram4.6 & Lab-Server/Optimizierungs-Wrapper",
+      "lizenz": "Apache-2.0",
+      "link": "https://github.com/ideogram-oss/ideogram4.6/blob/8d4685de27e2ba222dee8c757842c923f4cbb67d/LICENSE.md",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04 & PyTorch",
+      "lizenz": "NVIDIA CUDA EULA / BSD-3-Clause (PyTorch)",
+      "link": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/",
+      "annahme": "mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "rezept": "nextgen Lab — Ideogram 4.6 dev (DGX Spark sm_121)",
+    "quelle": "https://github.com/ideogram-oss/ideogram4.6",
+    "commit": "8d4685de27e2ba222dee8c757842c923f4cbb67d",
+    "lizenz": "Apache-2.0"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "rezept": "bild-qwen-image-21-offen",
+  "stand": "nicht gemessen",
+  "messungen": [],
+  "speicher_hinweis": "Speicher 31 GiB in Ruhe und 32 GiB Spitze (PRECISION=bf16 verlustfrei; 18,12 GiB mit PRECISION=nvfp4_sel TE_PRECISION=fp8 bzw. 26,64 GiB mit PRECISION=fp8_sel) sowie 7,06 s Ladezeit und 47,23 s (BF16) / 29,58 s (NVFP4-sel+TE-FP8) / 26,44 s (NVFP4) / 5,44 s (8-Step Turbo) pro Bild stammen aus reproduzierten Läufen auf dem DGX Spark (siehe berichte/qwen-image-2-1-uncensored-dgx-spark.md). Für das native TensorFold-CUDA-Rezept (21,3–21,5 s NVFP4 / 45,3 s BF16) siehe bild-qwen-image-21-offen-tensorfold."
+}

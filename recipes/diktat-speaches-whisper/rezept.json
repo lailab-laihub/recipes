@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "diktat-speaches-whisper",
+  "version": "2026.12.14",
+  "anzeigename": "OpenAI Whisper large-v3 (faster-whisper, Systran)",
+  "faehigkeiten": [
+    { "name": "stt.diktat_de", "sprachen": ["de", "en"] }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "ghcr.io/speaches-ai/speaches@sha256:66cf848d7dabec48d55390a2137494e708d7c940704821425279feff50f959ee",
+    "adapter": "stt",
+    "gesundheit": { "pfad": "/health", "zeit_s": 600 },
+    "lizenz": {
+      "name": "MIT",
+      "gewerblich": true,
+      "quelle": "speaches-ai/speaches",
+      "hinweis": "Speaches 0.9.0-rc.3 (Tag 0.9.0-rc.3-cuda, Manifest linux/arm64). Basis nvidia/cuda:12.9.0-base-ubuntu24.04; für die CUDA-Teile gelten die Bedingungen von NVIDIA, die mit dem Ziehen angenommen werden."
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": { "ruhe_gib": 4, "spitze_gib": 6 }
+    }
+  ],
+  "quellen": [
+    {
+      "hf": "Systran/faster-whisper-large-v3",
+      "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+      "sha256": "e76077ff9a927fc322269bcbc29a0ba37b93d97f01dfba78cd1258db270560cc"
+    }
+  ],
+  "lizenz": { "name": "MIT", "gewerblich": true, "annahme_noetig": false, "quelle": "Systran/faster-whisper-large-v3" }
+}

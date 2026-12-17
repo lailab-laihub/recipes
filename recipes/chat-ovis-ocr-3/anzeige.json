@@ -1,0 +1,49 @@
+{
+  "name": "OvisOCR3 (Qwen3.5-0.8B Vision-OCR, TensorFold BF16 Lossless + TC-Vision)",
+  "art": "chat",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Verlustfreies BF16 Document-/Beleg-OCR (Qwen3.5-0.8B Vision, LAI openai-vision /v1/chat/completions) mit nativem TensorCore-FlashAttention-2-Vision-Kernel (tf_qv_attention64_tc, 15,56x Median-Kernel-Speedup, 4,11x TTFT-Speedup im gespiegelten A/B), --parallel 8 (6,61 GiB GPU-Speicher), Copy-Drafting (bis 233,5 tok/s auf Tabellen), Prompt/Image-Cache und gepinntem libjpeg-turbo 3.1.4.1 / libwebp 1.6.0. Lädt in 4,1 s (31,1x schneller als vLLM) bei CER = 0,0000.",
+  "engine": {
+    "name": "TensorFold Native (Zig 0.17.0 / CUDA sm_121) + tf_qv_attention64_tc",
+    "bau": {
+      "quelle": "https://github.com/lailab-laihub/TensorFold",
+      "commit": "294f893695205c007b504a6e2bf55f12f9f51161",
+      "basis": "nvidia/cuda:13.0.1-devel-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "basis": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+    "hinweis": "Spezialisiertes Dokumenten-OCR-Modell (18 GatedDeltaNet + 6 Full-Attention-Layer, Vision-Tower head_dim=64). Läuft verlustfrei in BF16 mit Copy-Drafting und CER = 0,0000 gegenüber vLLM-BF16."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell ATH-MaaS/OvisOCR3",
+      "lizenz": "Apache-2.0",
+      "link": "https://huggingface.co/ATH-MaaS/OvisOCR3/blob/5b252386ba615bd464a5a26597560eaba87dae5c/LICENSE",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Inferenz-Engine TensorFold + Vision-TC-Patch",
+      "lizenz": "Apache-2.0",
+      "link": "https://github.com/ashhart/TensorFold",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Bilddecoder libjpeg-turbo 3.1.4.1 & libwebp 1.6.0",
+      "lizenz": "IJG / BSD-3-Clause",
+      "link": "https://github.com/libjpeg-turbo/libjpeg-turbo",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04",
+      "lizenz": "NVIDIA CUDA End User License Agreement",
+      "link": "https://docs.nvidia.com/cuda/eula/index.html",
+      "annahme": "gilt mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "modell": "https://huggingface.co/ATH-MaaS/OvisOCR3",
+    "engine": "https://github.com/ashhart/TensorFold",
+    "lizenz": "Apache-2.0"
+  }
+}

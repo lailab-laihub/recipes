@@ -1,0 +1,6 @@
+{
+  "rezept": "stimmen-fish-speech",
+  "stand": "nicht gemessen",
+  "messungen": [],
+  "speicher_hinweis": "Die angegebenen Leistungs- und Speicherwerte (45,27 GiB Host-Peak, 2,11x Echtzeit / 45,53 fps bei Dense-FP8 + Chunk-16 Lossless bzw. 32,44 GiB / 2,27x mit NVFP4) stammen aus reproduzierten Bare-Metal-Läufen auf dem DGX Spark (siehe Drama-3-Studie); eine separate Container-Abnahme mit festem Abbild-Digest folgt gesondert."
+}

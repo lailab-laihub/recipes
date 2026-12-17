@@ -1,0 +1,6 @@
+{
+  "rezept": "chat-elephant-1",
+  "stand": "nicht gemessen",
+  "messungen": [],
+  "speicher_hinweis": "Multimodaler Speicher 16,59–17,17 GiB (Spitze 18,69 GiB bei 11.292 Prefix-Tokens), Ladezeit 3,5–3,8 s (statt 143,3 s) und Vision-Geschwindigkeit 3.167 ms Cold bzw. 766 ms bei Prefix-Cache-Hit (4,23x vs. 3.242 ms OneJev MMDecisionEngine) stammen aus reproduzierten Bare-Metal-Läufen auf dem DGX Spark (siehe berichte/decision-models-bison-elephant-dgx-spark.md); Opt-in PRECISION=fp8 senkt auf 10,16–10,17 GiB VRAM."
+}

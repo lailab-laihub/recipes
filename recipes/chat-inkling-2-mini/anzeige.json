@@ -1,0 +1,60 @@
+{
+  "name": "Inkling 2 Mini Derisked auf TensorFold",
+  "art": "chat",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Mixture-of-Experts-Modell mit 26,4 Mrd. Parametern, davon 3,4 Mrd. aktiv, in TensorFolds Zig-Engine. Mit Drafter für spekulatives Dekodieren und Bildeingabe. Fassung von Blackfrost AI mit entfernten Sicherheits-Ablehnungen; das Original steht als eigenes Rezept daneben.",
+  "engine": {
+    "name": "TensorFold (tensorfold-native)",
+    "abbild_groesse_gb": 11.3,
+    "abbild_hinweis": "Das gemessene Abbild ist nicht veröffentlicht. start.sh baut es aus dem festen Bauweg; ein eigener Bau bekommt einen anderen Digest.",
+    "bau": {
+      "quelle": "https://github.com/jschmied/TensorFold",
+      "commit": "dc2ca8a1785df6ee5c8489ee7cd18e29cf7b4568",
+      "patches": "0001 bis 0050 aus dem Rezept von MiaAI-Lab",
+      "patches_hash": "1cc8894236e5",
+      "basis": "nvcr.io/nvidia/pytorch:26.07-py3"
+    }
+  },
+  "modell": {
+    "basis": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+    "hinweis": "Abgeleitetes Modell, bei dem die meisten Sicherheits-Ablehnungen entfernt wurden. Ausgaben als ungeprüft behandeln."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell Inkling 2 Mini Derisked",
+      "lizenz": "Bedingungen des Originals: Apache-2.0 mit Model Acceptable Use Policy von Thinking Machines (auf Hugging Face als „other“ geführt)",
+      "link": "https://thinkingmachines.ai/model-acceptable-use-policy/",
+      "annahme": "nötig"
+    },
+    {
+      "bestandteil": "Drafter Inkling-2-Mini-DFlash2",
+      "lizenz": "Apache-2.0",
+      "link": "https://huggingface.co/incoai/Inkling-2-Mini-DFlash2",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Engine TensorFold mit den Patches von MiaAI-Lab",
+      "lizenz": "Apache-2.0, ältere Teile MIT",
+      "link": "https://github.com/MiaAI-Lab/Inkling-2-Mini-DGX-Spark-TensorFold/blob/3c1c460cc9e0d1aeee97060f99c76ea45c8de92d/NOTICE",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvcr.io/nvidia/pytorch:26.07-py3",
+      "lizenz": "NVIDIA Software License Agreement und Product-Specific Terms for NVIDIA AI Products",
+      "link": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/",
+      "annahme": "gilt mit dem Start des Abbilds"
+    },
+    {
+      "bestandteil": "Rezept und Startskripte",
+      "lizenz": "Apache-2.0 (Bauweg des Abbilds von MiaAI-Lab, ebenfalls Apache-2.0)",
+      "link": "https://www.apache.org/licenses/LICENSE-2.0",
+      "annahme": "nicht nötig"
+    }
+  ],
+  "herkunft": {
+    "rezept": "Mia's AI Lab, Inkling-2-Mini-DGX-Spark-TensorFold",
+    "quelle": "https://github.com/MiaAI-Lab/Inkling-2-Mini-DGX-Spark-TensorFold",
+    "commit": "3c1c460cc9e0d1aeee97060f99c76ea45c8de92d",
+    "lizenz": "Apache-2.0"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "rezept": "bild-qwen-image-21-offen-tensorfold",
+  "stand": "gemessen",
+  "kennwerte": {
+    "laden_s": 12.16,
+    "speicher_ruhe_gib": 18.48,
+    "s_je_bild": 21.327
+  },
+  "speicher_hinweis": "Reines Native-CUDA-Binary (tensorfold-native serve) auf DGX Spark sm_121: 18,48 GiB Gewichte (3,91 GiB DiT; Spitze laut CUDA-Delta 29,83 GiB) bei 21,327 s E2E (NVFP4) bzw. 27,82 GiB Gewichte bei 45,31–45,815 s E2E (Lossless BF16).",
+  "messungen": [
+    {
+      "datum": "2026-12-16",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "precision": "nvfp4",
+        "steps": 25,
+        "guidance": 5.0,
+        "size": "1360x768"
+      },
+      "ergebnisse": {
+        "laden_s": 12.16,
+        "speicher_ruhe_gib": 18.48,
+        "s_je_bild": 21.327
+      }
+    },
+    {
+      "datum": "2026-12-16",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "precision": "bf16",
+        "steps": 25,
+        "guidance": 5.0,
+        "size": "1360x768"
+      },
+      "ergebnisse": {
+        "laden_s": 13.01,
+        "speicher_ruhe_gib": 27.82,
+        "s_je_bild": 45.815
+      }
+    }
+  ]
+}

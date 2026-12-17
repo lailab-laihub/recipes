@@ -1,0 +1,51 @@
+{
+  "name": "Qwen Image 2.1 Uncensored (optimiert für DGX Spark)",
+  "art": "bild",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Echte verlustfreie BF16-Basis von Qwen-Image-2.1 Uncensored (step90000-BF16 + abliterated Qwen3-VL-8B + Wan2.2 64ch VAE) mit 20× schnellerem Direct-CUDA-Loader (7,06 s statt 140,0 s), Step-unabhängigem Prefix-K/V-Cache, QKV/SwiGLU-Fusion, B=2 Batched-Linear-CFG mit Split-FlashAttention und torch.compile(dynamic=True): 47,23 s (1,35×, verlustfrei BF16) bzw. 29,58 s / 18,12 GiB (NVFP4-Selektiv + FP8-TE) über ComfyUI & OpenAI. Die native Zig/CUDA-Fassung liegt separat als bild-qwen-image-21-offen-tensorfold vor.",
+  "engine": {
+    "name": "PyTorch 2.15 + Standalone QwenImage21 Engine (BF16 / NVFP4 / FP8_SEL) + Dual ComfyUI/OpenAI Server",
+    "abbild_hinweis": "Das Abbild baut start.sh beim ersten Start auf dem Gerät selbst aus server/ (mit python3-dev für torch.compile/Triton); ein eigener Bau erhält seinen eigenen Digest.",
+    "bau": {
+      "quelle": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+      "commit": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+      "basis": "nvidia/cuda:13.0.1-runtime-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "basis": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+    "hinweis": "Standardmäßig verlustfreies BF16 (PRECISION=bf16, 47,23 s / 31,64 GiB Peak, 7,06 s Ladezeit, 25 Steps CFG=5.0) mit gestochen scharfer deutscher/englischer Typografie. Optional PRECISION=nvfp4_sel TE_PRECISION=fp8 (29,58 s, 18,12 GiB Peak), PRECISION=nvfp4 (26,44 s, 22,5 GiB) oder PRECISION=fp8_sel (35,03 s, M=4080 ohne M=8160-FP8-Cliff) sowie 8-Step-Turbo-Vorschau (TURBO_LORA=1). Für den nativen Zero-Python TensorFold-CUDA-Container (21,3 s NVFP4 / 45,3 s BF16) siehe bild-qwen-image-21-offen-tensorfold."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell Qwen-Image-2.1 (Basis & Uncensored Step-90000 Weights)",
+      "lizenz": "Qwen Research License Agreement (nicht-kommerziell; kommerzielle Nutzung erfordert separate Lizenz von Alibaba/Tongyi)",
+      "link": "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/d26bb61231c349cf6b7896fa83353113880e1ba3/LICENSE",
+      "annahme": "nötig"
+    },
+    {
+      "bestandteil": "Text-Encoder Huihui-Qwen3-VL-8B-Instruct-abliterated",
+      "lizenz": "Apache-2.0 (abgeleitet von Qwen/Qwen3-VL-8B-Instruct)",
+      "link": "https://huggingface.co/huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated/tree/b47a0690b22eaf1d9a63874d967a03781c90f9cf",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Standalone Inferenz-Engine, sm_121-NVFP4-Kernel & Dual-Server (server/)",
+      "lizenz": "Apache-2.0",
+      "link": "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/d26bb61231c349cf6b7896fa83353113880e1ba3/model_index.json",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04 & PyTorch",
+      "lizenz": "NVIDIA CUDA EULA / BSD-3-Clause (PyTorch)",
+      "link": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/",
+      "annahme": "mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "rezept": "nextgen Lab — Qwen Image 2.1 Uncensored (DGX Spark sm_121)",
+    "quelle": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+    "commit": "79d823a994650dd1d9ba3222f2950a4cc088570a",
+    "lizenz": "Qwen Research License Agreement"
+  }
+}

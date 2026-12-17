@@ -1,0 +1,42 @@
+{
+  "rezept": "bild-ideogram-4-6-tensorfold",
+  "stand": "gemessen",
+  "kennwerte": {
+    "laden_s": 18.39,
+    "speicher_ruhe_gib": 19.94,
+    "s_je_bild": 6.428
+  },
+  "speicher_hinweis": "Reines Native-CUDA-Binary (tensorfold-native serve) auf DGX Spark sm_121 ohne Python/torch.compile-Warmup: 19,94 GiB Gewichte (NVFP4) bei 6,428 s T2I / 8,085 s Edit bzw. 31,54 GiB Gewichte (Lossless BF16) bei 14,438 s T2I.",
+  "messungen": [
+    {
+      "datum": "2026-12-16",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "precision": "nvfp4",
+        "steps": 12,
+        "size": "1024x1024"
+      },
+      "ergebnisse": {
+        "laden_s": 18.39,
+        "speicher_ruhe_gib": 19.94,
+        "s_je_bild": 6.428,
+        "s_je_edit": 8.085
+      }
+    },
+    {
+      "datum": "2026-12-16",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "precision": "bf16",
+        "steps": 12,
+        "size": "1024x1024"
+      },
+      "ergebnisse": {
+        "laden_s": 17.63,
+        "speicher_ruhe_gib": 31.54,
+        "s_je_bild": 14.438,
+        "s_je_edit": 19.785
+      }
+    }
+  ]
+}

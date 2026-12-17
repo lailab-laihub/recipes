@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "chat-ovis-ocr-3",
+  "version": "2026.12.16",
+  "anzeigename": "OvisOCR3 (Qwen3.5-0.8B Vision-OCR, TensorFold BF16 Lossless + TC-Vision)",
+  "faehigkeiten": [
+    {
+      "name": "ocr.beleg",
+      "kontext": 32768,
+      "sprachen": [
+        "de",
+        "en"
+      ]
+    }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "lab-ovis-ocr-3-tensorfold@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": "openai-vision",
+    "gesundheit": {
+      "pfad": "/health",
+      "zeit_s": 120
+    },
+    "parameter": {
+      "parallel": 8,
+      "kontext": 32768,
+      "denken": false,
+      "kv_cache": "bf16",
+      "vision_image_cache_mib": 512,
+      "prompt_cache_gib": 2
+    },
+    "lizenz": {
+      "name": "Apache-2.0",
+      "gewerblich": true,
+      "quelle": "ashhart/TensorFold (Commit 294f8936) + lokaler Vision-TC-Patch"
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": {
+        "ruhe_gib": 7,
+        "spitze_gib": 12
+      },
+      "gemessen": "2026-12-16"
+    }
+  ],
+  "quellen": [
+    {
+      "rolle": "modell",
+      "hf": "ATH-MaaS/OvisOCR3",
+      "revision": "5b252386ba615bd464a5a26597560eaba87dae5c",
+      "sha256": "2ca608f6744087cda154ee5629c7728ee6fd7ae20e59be2312be8d8c4e52aacf"
+    }
+  ],
+  "lizenz": {
+    "name": "Apache-2.0",
+    "gewerblich": true,
+    "annahme_noetig": false,
+    "quelle": "ATH-MaaS/OvisOCR3",
+    "text_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Bison 1 (Gemma 4 31B Multimodal Decision, BF16 Lossless)",
+  "art": "chat",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Multimodales 31B-Decision-Modell (Text + Vision über /v1/systemone mit Base64-media/<image:N>). Behebt OneJevs stillen Bug (baseten_modeling_overrides + create_masks_for_generate), lädt verlustfreies BF16 inkl. Vision-Tower in 14,9–18,4 s statt 409,6–416,1 s (1e-6 / 0,0 Wahrscheinlichkeits-Parität auf Text & Vision) und erreicht per Prefix-Cache 3,07x–3,41x Vision-Speedup bzw. 16,24x auf 12K-Texten.",
+  "engine": {
+    "name": "PyTorch 2.x + Fast Safetensors CUDA Loader + SlotLMHead + FlashAttention + LRU Prefix Cache",
+    "bau": {
+      "quelle": "https://github.com/OmniJev/OneJev",
+      "commit": "81ce62f1597c91e46767d4d02d6ac2e18534fe94",
+      "basis": "nvidia/cuda:13.0.1-runtime-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "basis": "https://huggingface.co/google/gemma-4-31B-it",
+    "hinweis": "Multimodales Decision-Finetune auf Basis google/gemma-4-31B-it (50 sliding_attention + 10 block_bidirectional full_attention Layer + Gemma4VisionModel-Encoder mit blockweiser Vision-Maske, tie_word_embeddings, final_logit_softcapping=30.0)."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell baselabs/bison-1",
+      "lizenz": "MIT (Baseten Labs) + Apache-2.0 (Basismodell google/gemma-4-31B-it)",
+      "link": "https://huggingface.co/baselabs/bison-1/blob/bf8350b2c59eb6c36e95d02a2af870aec18724a7/LICENSE",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Inferenz-Basispaket OmniJev/OneJev + Lab-Wrapper",
+      "lizenz": "Apache-2.0",
+      "link": "https://github.com/OmniJev/OneJev",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04",
+      "lizenz": "NVIDIA CUDA End User License Agreement",
+      "link": "https://docs.nvidia.com/cuda/eula/index.html",
+      "annahme": "gilt mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "modell": "https://huggingface.co/baselabs/bison-1",
+    "engine": "https://github.com/OmniJev/OneJev",
+    "lizenz": "Apache-2.0"
+  }
+}

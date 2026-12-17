@@ -1,0 +1,6 @@
+{
+  "rezept": "diktat-nemotron-transcribe",
+  "stand": "nicht gemessen",
+  "messungen": [],
+  "speicher_hinweis": "Speicher 22 GiB in Ruhe und 25 GiB Spitze (NVFP4 + MTP + Gateway) stammen aus reproduzierten Bare-Metal-Läufen auf dem DGX Spark (siehe berichte/nemotron-transcribe-dgx-spark-tensorfold.md); ein eigener Messlauf im gehärteten Docker-Container mit festem Abbild-Digest folgt separat."
+}

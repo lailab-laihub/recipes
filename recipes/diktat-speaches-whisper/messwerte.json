@@ -1,0 +1,6 @@
+{
+  "rezept": "diktat-speaches-whisper",
+  "stand": "nicht gemessen",
+  "messungen": [],
+  "speicher_hinweis": "Speicher 4 GiB in Ruhe und 6 GiB Spitze sind eine Schätzung aus der Größe des Modells (3,1 GB in FP16) und der LAI-Spracherkennung, nicht gemessen. Der Messlauf folgt im Spark-Fenster (A938)."
+}

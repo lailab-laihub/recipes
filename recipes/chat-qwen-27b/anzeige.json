@@ -1,0 +1,33 @@
+{
+  "name": "Qwen3.8 27B (FP8) auf vLLM",
+  "art": "chat",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Dichtes Modell mit 27 Mrd. Parametern in FP8, ausgeliefert über das offizielle Abbild von vLLM.",
+  "engine": {
+    "name": "vLLM"
+  },
+  "modell": {},
+  "lizenzen": [
+    {
+      "bestandteil": "Modell Qwen3.8 27B FP8",
+      "lizenz": "Apache-2.0",
+      "link": "https://huggingface.co/Qwen/Qwen3.8-27B-FP8/blob/c3a462cc3d38cf351f3b26cbd763469eeb74ef81/LICENSE",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Engine vLLM",
+      "lizenz": "Apache-2.0",
+      "link": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Rezept und Startskripte",
+      "lizenz": "Apache-2.0",
+      "link": "https://www.apache.org/licenses/LICENSE-2.0",
+      "annahme": "nicht nötig"
+    }
+  ],
+  "herkunft": {
+    "rezept": "nextgen Systemhaus, LAI-Rezept chat-qwen-27b"
+  }
+}

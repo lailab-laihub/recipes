@@ -1,0 +1,52 @@
+{
+  "name": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B auf TensorFold",
+  "art": "diktat",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Hybrides Mamba-2/Transformer-MoE-Diktatmodell (30 Mrd. Parameter, ~4 Mrd. aktiv) mit nativem Conformer-Audio-Encoder in TensorFolds Zig/CUDA-Engine plus dünnem Dual-Protokoll-Gateway. Spricht gleichzeitig OpenAI /v1/audio/transcriptions (mit ffmpeg für MP3/Opus/M4A) und /v1/chat/completions für lai-betrieb.",
+  "engine": {
+    "name": "TensorFold (tensorfold-native) + Dual-Protokoll-Gateway",
+    "abbild_hinweis": "Das Abbild baut start.sh beim ersten Start aus dem festen TensorFold-Commit auf dem Gerät selbst; ein eigener Bau erhält seinen eigenen Digest.",
+    "bau": {
+      "quelle": "https://github.com/lailab-laihub/TensorFold",
+      "commit": "294f893695205c007b504a6e2bf55f12f9f51161",
+      "branch": "feat/nemotron-transcribe-nvfp4",
+      "basis": "nvidia/cuda:13.0.1-devel-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "basis": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-NVFP4",
+    "hinweis": "Verlustfrei in BF16 (nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B, ~67,5 GB) oder kompakt in NVFP4 (~21,6 GB) betreibbar; inklusive Multi-Token-Prediction (MTP) mit vollständiger deutscher Draft-Vokabular-Abdeckung."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell NVIDIA Nemotron 3.5 Transcribe 30B-A4B (NVFP4)",
+      "lizenz": "NVIDIA OpenMDW License Agreement v1.1 (OpenMDW-1.1)",
+      "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-NVFP4/blob/66c6adc4020179567074d0399cda2a4eeb2bb347/LICENSE",
+      "annahme": "nötig"
+    },
+    {
+      "bestandteil": "Engine TensorFold (feat/nemotron-transcribe-nvfp4)",
+      "lizenz": "Apache-2.0 (Teile MIT laut NOTICE)",
+      "link": "https://github.com/lailab-laihub/TensorFold/blob/294f893695205c007b504a6e2bf55f12f9f51161/LICENSE",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Dual-Protokoll-Gateway (gateway/server.py)",
+      "lizenz": "Apache-2.0",
+      "link": "https://www.apache.org/licenses/LICENSE-2.0",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04",
+      "lizenz": "NVIDIA Software License Agreement (CUDA EULA)",
+      "link": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/",
+      "annahme": "gilt mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "rezept": "nextgen Lab — TensorFold Nemotron 3.5 Transcribe (DGX Spark sm_121)",
+    "quelle": "https://github.com/lailab-laihub/TensorFold/tree/feat/nemotron-transcribe-nvfp4",
+    "commit": "294f893695205c007b504a6e2bf55f12f9f51161",
+    "lizenz": "Apache-2.0"
+  }
+}

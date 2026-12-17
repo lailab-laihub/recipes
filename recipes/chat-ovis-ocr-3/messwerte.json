@@ -1,0 +1,37 @@
+{
+  "rezept": "chat-ovis-ocr-3",
+  "stand": "gemessen",
+  "kennwerte": {
+    "tokens_je_s": 166.05,
+    "ttft_s": 0.193,
+    "laden_s": 4.103,
+    "speicher_ruhe_gib": 6.61
+  },
+  "speicher_hinweis": "Gemessen mit TensorFold v1.4.3 + tf_qv_attention64_tc (--vision --no-thinking --context 32768 --parallel 8 --vision-image-cache-mib 512 --prompt-cache-gib 2) auf dem DGX Spark: 6.771 MiB (6,61 GiB) Device-Speicher im Ruhezustand, 11,48 GiB Host-RSS-Spitze, 4,103 s Kaltstart (31,1x schneller als vLLM 127,618 s). Gegenüber vLLM-Base (42,25 s für 7 Belege, CONC=8 349,7 tok/s) 1,52x schneller im Einzelbetrieb (27,86 s) und 492,1 tok/s (+40,7 %) bei CONC=8 – bei CER = 0,0000 auf allen Standard-Dokumenten.",
+  "messungen": [
+    {
+      "datum": "2026-12-16",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "precision": "bf16",
+        "kv_cache": "bf16",
+        "parallel": 8,
+        "kontext": 32768,
+        "vision_image_cache_mib": 512,
+        "prompt_cache_gib": 2,
+        "copy_drafting": true
+      },
+      "ergebnisse": {
+        "tokens_je_s": 166.05,
+        "ttft_s": 0.193,
+        "laden_s": 4.103,
+        "speicher_ruhe_gib": 6.61,
+        "speicher_spitze_gib": 11.48,
+        "tokens_je_s_c4": 321.21,
+        "tokens_je_s_c8": 492.12,
+        "seiten_je_s_c8": 0.744,
+        "cer_standard_de_en": 0.0
+      }
+    }
+  ]
+}

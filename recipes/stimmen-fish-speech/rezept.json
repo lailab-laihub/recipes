@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "stimmen-fish-speech",
+  "version": "2026.12.16",
+  "anzeigename": "Fish Audio Drama 3 (TensorFold Lossless FP8)",
+  "faehigkeiten": [
+    { "name": "tts.sprechen", "sprachen": ["de", "en"] }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "lab-drama-3-tensorfold@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": "fish-tts",
+    "gesundheit": { "pfad": "/health", "zeit_s": 300 },
+    "lizenz": {
+      "name": "Apache-2.0 (mit Teilen unter MIT)",
+      "gewerblich": true,
+      "quelle": "lailab-laihub/TensorFold (Basis: ashhart/TensorFold)"
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": { "ruhe_gib": 42, "spitze_gib": 46 }
+    }
+  ],
+  "quellen": [
+    {
+      "hf": "fishaudio/drama-3",
+      "revision": "78e5ab79e49aa9a25abe8799eff2c4d73a1c3216",
+      "sha256": "141023ae2dce312f700b958f9747fd6a6c6fd32813b4428b2b1e4866b270fef0"
+    }
+  ],
+  "lizenz": {
+    "name": "Fish Audio Community License 1.0",
+    "gewerblich": true,
+    "annahme_noetig": true,
+    "quelle": "fishaudio/drama-3",
+    "text_sha256": "733a32442087acbda12ecafe8e71eb8ee5890c89b50ce7ac4ea3777faa3c823e"
+  }
+}

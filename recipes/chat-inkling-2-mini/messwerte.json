@@ -1,0 +1,36 @@
+{
+  "rezept": "chat-inkling-2-mini",
+  "messungen": [
+    {
+      "datum": "2026-12-03",
+      "geraet": "NVIDIA DGX Spark (GB10, 128 GB gemeinsamer Speicher)",
+      "abbild": "registry.nextgen-systemhaus.de/lai/tensorfold-inkling2@sha256:3e4a283c88ae97df0146eef2cc71decf862a8c37961a2202d029712215ac67af",
+      "modell": "Blackfrost-AI/Inkling-2-Mini-Derisked@c352150aacc7d0ca4f6e4f4994cfe39b1077daa8",
+      "drafter": "incoai/Inkling-2-Mini-DFlash2@4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+      "einstellungen": {
+        "kontext": 32768,
+        "parallel": 2,
+        "max_tokens": 8192,
+        "kv_cache": "fp8",
+        "denken": true,
+        "reasoning_effort": "low",
+        "drafter": true,
+        "bildeingabe": true,
+        "speicher_reserve_gib": 9
+      },
+      "rahmen": "Container ohne Netz nach außen, ohne root, ohne Sonderrechte, Dateisystem schreibgeschützt, Modell nur lesbar",
+      "anfrage": "Eine Chat-Anfrage auf Deutsch",
+      "ergebnisse": {
+        "laden_s": 30.4,
+        "speicher_ruhe_gib": 29,
+        "speicher_spitze_gib": "nicht gemessen",
+        "ttft_s": 0.18,
+        "tokens_je_s": 64.9,
+        "dauer_s": 4.08,
+        "tokens": 254,
+        "denk_tokens": 155
+      },
+      "anmerkung": "Ein einzelner Lauf. Speicher als Differenz des freien Speichers vor und nach dem Laden (118,3 auf 89,7 GiB). Die Spitze unter Last ist nicht gemessen; 40 GiB in rezept.json sind eine Obergrenze, kein Messwert."
+    }
+  ]
+}

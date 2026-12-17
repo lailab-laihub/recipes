@@ -1,0 +1,27 @@
+{
+  "rezept": "bild-ideogram-4-6-tf-bf16",
+  "stand": "gemessen",
+  "kennwerte": {
+    "laden_s": 19.54,
+    "speicher_ruhe_gib": 31.54,
+    "s_je_bild": 14.438
+  },
+  "speicher_hinweis": "Verlustfreie BF16-Ausführung über tensorfold-native serve auf DGX Spark sm_121 ohne Python/torch.compile-Warmup: 31,54 GiB Gewichte bei 14,438 s Live-HTTP-T2I (16,39 s 4-Prompt-Suite-Median, 19,785 s Edit, 48,29 dB Edit-PSNR, 0,99954 SSIM).",
+  "messungen": [
+    {
+      "datum": "2026-12-16",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "precision": "bf16",
+        "steps": 12,
+        "size": "1024x1024"
+      },
+      "ergebnisse": {
+        "laden_s": 19.54,
+        "speicher_ruhe_gib": 31.54,
+        "s_je_bild": 14.438,
+        "s_je_edit": 19.785
+      }
+    }
+  ]
+}

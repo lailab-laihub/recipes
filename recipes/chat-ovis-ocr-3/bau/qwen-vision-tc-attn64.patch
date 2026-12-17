@@ -1,0 +1,283 @@
+diff --git a/zig/kernels/cuda/qwen_vision.cu b/zig/kernels/cuda/qwen_vision.cu
+index f4cb4c6d..b4ef5f51 100644
+--- a/zig/kernels/cuda/qwen_vision.cu
++++ b/zig/kernels/cuda/qwen_vision.cu
+@@ -164,6 +164,256 @@ extern "C" __global__ void __launch_bounds__(64) tf_qv_attention64(const __nv_bf
+     qv_attention<64>(q, k, v, out, rows, heads, s0, n, scale);
+ }
+ 
++__device__ __forceinline__ uint32_t qv_pack_bf2(const __nv_bfloat16 a, const __nv_bfloat16 b) {
++    __nv_bfloat162 p = make_bfloat162(a, b);
++    return *reinterpret_cast<const uint32_t*>(&p);
++}
++
++__device__ __forceinline__ uint32_t qv_pack_f2_bf2(float a, float b) {
++    __nv_bfloat162 p = __floats2bfloat162_rn(a, b);
++    return *reinterpret_cast<const uint32_t*>(&p);
++}
++
++#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 800
++__device__ __forceinline__ void qv_mma_m16n8k16_bf16(
++    float& d0, float& d1, float& d2, float& d3,
++    uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
++    uint32_t b0, uint32_t b1,
++    float c0, float c1, float c2, float c3) {
++    asm volatile(
++        "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 "
++        "{%0, %1, %2, %3}, {%4, %5, %6, %7}, {%8, %9}, {%10, %11, %12, %13};\n"
++        : "=f"(d0), "=f"(d1), "=f"(d2), "=f"(d3)
++        : "r"(a0), "r"(a1), "r"(a2), "r"(a3), "r"(b0), "r"(b1),
++          "f"(c0), "f"(c1), "f"(c2), "f"(c3));
++}
++#endif
++
++// TensorCore FlashAttention-2 for HD=64: 128 threads/block (4 warps), 16 query rows/warp, 64 keys/tile.
++extern "C" __global__ void __launch_bounds__(128, 2) tf_qv_attention64_tc(
++    const __nv_bfloat16* __restrict__ q, const __nv_bfloat16* __restrict__ k,
++    const __nv_bfloat16* __restrict__ v, __nv_bfloat16* __restrict__ out,
++    int rows, int heads, int s0, int n, float scale) {
++#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 800
++    constexpr int HD = 64;
++    constexpr int T = 64;
++    constexpr int PAD = 72;  // 8-bf16 pad eliminates bank conflicts
++    __shared__ __align__(16) __nv_bfloat16 ks[T][PAD];
++    __shared__ __align__(16) __nv_bfloat16 vs[T][PAD];
++
++    const int head = blockIdx.y;
++    const int tid = threadIdx.x;
++    const int warp = tid >> 5;
++    const int lane = tid & 31;
++    const int grp = lane >> 2;
++    const int t4 = lane & 3;
++    const int q_base = blockIdx.x * 64 + warp * 16;
++    const long long base = static_cast<long long>(head) * rows + s0;
++
++    uint32_t q_frag[4][4];
++    const int r0 = q_base + grp;
++    const int r1 = q_base + grp + 8;
++    const __nv_bfloat16 z = __float2bfloat16_rn(0.0f);
++    #pragma unroll
++    for (int kc = 0; kc < 4; ++kc) {
++        const int c0 = kc * 16 + t4 * 2;
++        const int c1 = c0 + 8;
++        if (r0 < n) {
++            const __nv_bfloat16* p0 = q + (base + r0) * HD;
++            q_frag[kc][0] = *reinterpret_cast<const uint32_t*>(p0 + c0);
++            q_frag[kc][2] = *reinterpret_cast<const uint32_t*>(p0 + c1);
++        } else {
++            q_frag[kc][0] = qv_pack_bf2(z, z);
++            q_frag[kc][2] = qv_pack_bf2(z, z);
++        }
++        if (r1 < n) {
++            const __nv_bfloat16* p1 = q + (base + r1) * HD;
++            q_frag[kc][1] = *reinterpret_cast<const uint32_t*>(p1 + c0);
++            q_frag[kc][3] = *reinterpret_cast<const uint32_t*>(p1 + c1);
++        } else {
++            q_frag[kc][1] = qv_pack_bf2(z, z);
++            q_frag[kc][3] = qv_pack_bf2(z, z);
++        }
++    }
++
++    float acc[8][4];
++    #pragma unroll
++    for (int nb = 0; nb < 8; ++nb) {
++        acc[nb][0] = 0.0f; acc[nb][1] = 0.0f; acc[nb][2] = 0.0f; acc[nb][3] = 0.0f;
++    }
++    float m0 = -INFINITY, l0 = 0.0f;
++    float m1 = -INFINITY, l1 = 0.0f;
++
++    const int load_r_base = tid >> 3;
++    const int load_c_u4 = tid & 7;
++
++    for (int t0 = 0; t0 < n; t0 += T) {
++        const int count = min(T, n - t0);
++        __syncthreads();
++        #pragma unroll
++        for (int step = 0; step < 4; ++step) {
++            const int r = step * 16 + load_r_base;
++            const int c = load_c_u4 * 8;
++            if (r < count) {
++                *reinterpret_cast<uint4*>(&ks[r][c]) = *reinterpret_cast<const uint4*>(k + (base + t0 + r) * HD + c);
++                *reinterpret_cast<uint4*>(&vs[r][c]) = *reinterpret_cast<const uint4*>(v + (base + t0 + r) * HD + c);
++            } else {
++                *reinterpret_cast<uint4*>(&ks[r][c]) = make_uint4(0, 0, 0, 0);
++                *reinterpret_cast<uint4*>(&vs[r][c]) = make_uint4(0, 0, 0, 0);
++            }
++        }
++        __syncthreads();
++
++        float s[8][4];
++        #pragma unroll
++        for (int nb = 0; nb < 8; ++nb) {
++            float d0 = 0.0f, d1 = 0.0f, d2 = 0.0f, d3 = 0.0f;
++            const int j = nb * 8 + grp;
++            #pragma unroll
++            for (int kc = 0; kc < 4; ++kc) {
++                const int c0 = kc * 16 + t4 * 2;
++                const uint32_t b0 = *reinterpret_cast<const uint32_t*>(&ks[j][c0]);
++                const uint32_t b1 = *reinterpret_cast<const uint32_t*>(&ks[j][c0 + 8]);
++                qv_mma_m16n8k16_bf16(d0, d1, d2, d3,
++                                     q_frag[kc][0], q_frag[kc][1], q_frag[kc][2], q_frag[kc][3],
++                                     b0, b1, d0, d1, d2, d3);
++            }
++            const int col0 = nb * 8 + t4 * 2;
++            const int col1 = col0 + 1;
++            s[nb][0] = (col0 < count) ? (d0 * scale) : -INFINITY;
++            s[nb][1] = (col1 < count) ? (d1 * scale) : -INFINITY;
++            s[nb][2] = (col0 < count) ? (d2 * scale) : -INFINITY;
++            s[nb][3] = (col1 < count) ? (d3 * scale) : -INFINITY;
++        }
++
++        float mt0 = -INFINITY, mt1 = -INFINITY;
++        #pragma unroll
++        for (int nb = 0; nb < 8; ++nb) {
++            mt0 = fmaxf(mt0, fmaxf(s[nb][0], s[nb][1]));
++            mt1 = fmaxf(mt1, fmaxf(s[nb][2], s[nb][3]));
++        }
++        mt0 = fmaxf(mt0, __shfl_xor_sync(0xffffffffu, mt0, 1));
++        mt0 = fmaxf(mt0, __shfl_xor_sync(0xffffffffu, mt0, 2));
++        mt1 = fmaxf(mt1, __shfl_xor_sync(0xffffffffu, mt1, 1));
++        mt1 = fmaxf(mt1, __shfl_xor_sync(0xffffffffu, mt1, 2));
++
++        const float mn0 = fmaxf(m0, mt0);
++        const float mn1 = fmaxf(m1, mt1);
++        const float corr0 = __expf(m0 - mn0);
++        const float corr1 = __expf(m1 - mn1);
++
++        float lt0 = 0.0f, lt1 = 0.0f;
++        #pragma unroll
++        for (int nb = 0; nb < 8; ++nb) {
++            s[nb][0] = __expf(s[nb][0] - mn0);
++            s[nb][1] = __expf(s[nb][1] - mn0);
++            s[nb][2] = __expf(s[nb][2] - mn1);
++            s[nb][3] = __expf(s[nb][3] - mn1);
++            lt0 += s[nb][0] + s[nb][1];
++            lt1 += s[nb][2] + s[nb][3];
++        }
++        lt0 += __shfl_xor_sync(0xffffffffu, lt0, 1);
++        lt0 += __shfl_xor_sync(0xffffffffu, lt0, 2);
++        lt1 += __shfl_xor_sync(0xffffffffu, lt1, 1);
++        lt1 += __shfl_xor_sync(0xffffffffu, lt1, 2);
++
++        m0 = mn0;
++        m1 = mn1;
++        l0 = l0 * corr0 + lt0;
++        l1 = l1 * corr1 + lt1;
++
++        #pragma unroll
++        for (int nb = 0; nb < 8; ++nb) {
++            acc[nb][0] *= corr0;
++            acc[nb][1] *= corr0;
++            acc[nb][2] *= corr1;
++            acc[nb][3] *= corr1;
++        }
++
++        #pragma unroll
++        for (int kc = 0; kc < 4; ++kc) {
++            const uint32_t a0 = qv_pack_f2_bf2(s[kc * 2][0], s[kc * 2][1]);
++            const uint32_t a1 = qv_pack_f2_bf2(s[kc * 2][2], s[kc * 2][3]);
++            const uint32_t a2 = qv_pack_f2_bf2(s[kc * 2 + 1][0], s[kc * 2 + 1][1]);
++            const uint32_t a3 = qv_pack_f2_bf2(s[kc * 2 + 1][2], s[kc * 2 + 1][3]);
++            const int kr0 = kc * 16 + t4 * 2;
++            const int kr1 = kr0 + 8;
++            #pragma unroll
++            for (int nb = 0; nb < 8; ++nb) {
++                const int dcol = nb * 8 + grp;
++                const uint32_t b0 = qv_pack_bf2(vs[kr0][dcol], vs[kr0 + 1][dcol]);
++                const uint32_t b1 = qv_pack_bf2(vs[kr1][dcol], vs[kr1 + 1][dcol]);
++                qv_mma_m16n8k16_bf16(acc[nb][0], acc[nb][1], acc[nb][2], acc[nb][3],
++                                     a0, a1, a2, a3, b0, b1,
++                                     acc[nb][0], acc[nb][1], acc[nb][2], acc[nb][3]);
++            }
++        }
++    }
++
++    const float il0 = 1.0f / l0;
++    const float il1 = 1.0f / l1;
++    if (r0 < n) {
++        __nv_bfloat16* op0 = out + static_cast<long long>(s0 + r0) * heads * HD + head * HD;
++        #pragma unroll
++        for (int nb = 0; nb < 8; ++nb) {
++            const int col = nb * 8 + t4 * 2;
++            *reinterpret_cast<uint32_t*>(op0 + col) = qv_pack_f2_bf2(acc[nb][0] * il0, acc[nb][1] * il0);
++        }
++    }
++    if (r1 < n) {
++        __nv_bfloat16* op1 = out + static_cast<long long>(s0 + r1) * heads * HD + head * HD;
++        #pragma unroll
++        for (int nb = 0; nb < 8; ++nb) {
++            const int col = nb * 8 + t4 * 2;
++            *reinterpret_cast<uint32_t*>(op1 + col) = qv_pack_f2_bf2(acc[nb][2] * il1, acc[nb][3] * il1);
++        }
++    }
++#else
++    constexpr int HD = 64;
++    constexpr int T = 64;
++    __shared__ __nv_bfloat16 ks[T][HD];
++    __shared__ __nv_bfloat16 vs[T][HD];
++    const int head = blockIdx.y;
++    const int qi = blockIdx.x * T + threadIdx.x;
++    const bool live = (threadIdx.x < T) && (qi < n);
++    const long long base = static_cast<long long>(head) * rows + s0;
++    float qr[HD], acc[HD];
++    float m = -INFINITY, l = 0.0f;
++    if (live) {
++        const __nv_bfloat16* qp = q + (base + qi) * HD;
++        for (int d = 0; d < HD; ++d) {
++            qr[d] = bf(qp[d]) * scale;
++            acc[d] = 0.0f;
++        }
++    }
++    for (int t0 = 0; t0 < n; t0 += T) {
++        const int count = min(T, n - t0);
++        __syncthreads();
++        for (int i = threadIdx.x; i < count * HD; i += blockDim.x) {
++            const int r = i / HD, d = i % HD;
++            ks[r][d] = k[(base + t0 + r) * HD + d];
++            vs[r][d] = v[(base + t0 + r) * HD + d];
++        }
++        __syncthreads();
++        if (!live) continue;
++        for (int r = 0; r < count; ++r) {
++            float sc = 0.0f;
++            for (int d = 0; d < HD; ++d) sc += qr[d] * bf(ks[r][d]);
++            const float mn = fmaxf(m, sc);
++            const float corr = __expf(m - mn);
++            const float pv = __expf(sc - mn);
++            l = l * corr + pv;
++            for (int d = 0; d < HD; ++d) acc[d] = acc[d] * corr + pv * bf(vs[r][d]);
++            m = mn;
++        }
++    }
++    if (!live) return;
++    const float il = 1.0f / l;
++    __nv_bfloat16* op = out + static_cast<long long>(s0 + qi) * heads * HD + head * HD;
++    for (int d = 0; d < HD; ++d) op[d] = __float2bfloat16_rn(acc[d] * il);
++#endif
++}
++
+ // y = gelu(bf16(acc + b)), the tanh form (gelu_pytorch_tanh) or the erf form (nn.GELU), computed in fp32, bf16 out.
+ extern "C" __global__ void __launch_bounds__(256) tf_qv_bias_gelu(const float* __restrict__ acc,
+                                                                   const __nv_bfloat16* __restrict__ bias,
+diff --git a/zig/src/vision/qwen_cuda.zig b/zig/src/vision/qwen_cuda.zig
+index 44f8fc2a..25c1dee4 100644
+--- a/zig/src/vision/qwen_cuda.zig
++++ b/zig/src/vision/qwen_cuda.zig
+@@ -238,7 +238,7 @@ pub const Tower = struct {
+         t.mod = try cuda.Module.load(d, cuda.kernels.qwen_vision);
+         errdefer t.mod.unload();
+         inline for (@typeInfo(Fns).@"struct".field_names) |name| @field(t.f, name) = try t.mod.function(if (comptime std.mem.eql(u8, name, "attention")) "tf_qv_attention72" else "tf_qv_" ++ name);
+-        if (c.headDim() == 64) t.f.attention = try t.mod.function("tf_qv_attention64");
++        if (c.headDim() == 64) t.f.attention = try t.mod.function("tf_qv_attention64_tc");
+         t.arena = try DeviceBuffer.alloc(d, weightBytes(c) + scratchBytes(c, max_patches));
+         errdefer t.arena.free();
+         try t.arena.fill8(0, null); // touched once now: the driver commits memory on first touch, slowly
+@@ -403,7 +403,7 @@ pub const Tower = struct {
+             var s0: usize = 0;
+             for (grids) |g| {
+                 const len = @as(usize, g.h) * g.w;
+-                try t.go(t.f.attention, (len + 63) / 64, heads, 64, .{ q, k, v, att, int(n), int(heads), int(s0), int(len), scale });
++                try t.go(t.f.attention, (len + 63) / 64, heads, if (head_dim == 64) @as(u32, 128) else 64, .{ q, k, v, att, int(n), int(heads), int(s0), int(len), scale });
+                 s0 += len;
+             }
+             try mm.run(n, hidden, hidden, att, b.proj_w, acc, ws, ws_len, t.s);

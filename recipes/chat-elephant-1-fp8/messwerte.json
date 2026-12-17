@@ -1,0 +1,6 @@
+{
+  "rezept": "chat-elephant-1-fp8",
+  "stand": "nicht gemessen",
+  "messungen": [],
+  "speicher_hinweis": "FP8-Modus (PRECISION=fp8, COMPILE=none) reduziert den multimodalen Speicherbedarf auf 10,16–10,17 GiB VRAM (−48,3 % vs. OneJev BF16, Vision-Tower weiterhin in BF16) bei 5,23 s Ladezeit und 100 % Top-1-Übereinstimmung auf allen 27 Text- und 17 Vision-Checks (siehe berichte/decision-models-bison-elephant-dgx-spark.md)."
+}

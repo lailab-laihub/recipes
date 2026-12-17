@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "chat-bison-1",
+  "version": "2026.12.16",
+  "anzeigename": "Bison 1 (Gemma 4 31B Multimodal Decision, BF16 Lossless)",
+  "faehigkeiten": [
+    {
+      "name": "chat.entscheiden",
+      "kontext": 32768,
+      "sprachen": [
+        "de",
+        "en"
+      ]
+    }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "lab-decision-systemone-cu130@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": "baseten-systemone",
+    "gesundheit": {
+      "pfad": "/health",
+      "zeit_s": 300
+    },
+    "lizenz": {
+      "name": "Apache-2.0",
+      "gewerblich": true,
+      "quelle": "OmniJev/OneJev + nextgen Lab Optimierungs-Wrapper"
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": {
+        "ruhe_gib": 66,
+        "spitze_gib": 84
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "rolle": "modell",
+      "hf": "baselabs/bison-1",
+      "revision": "bf8350b2c59eb6c36e95d02a2af870aec18724a7",
+      "sha256": "cff4ed5e6cfbcc1dce8b130d1a6e861d7cae0f9e411478db7b6274efbd0bad12"
+    }
+  ],
+  "lizenz": {
+    "name": "MIT (Baseten-Modifikationen) + Apache-2.0 (Basismodell google/gemma-4-31B-it)",
+    "gewerblich": true,
+    "annahme_noetig": false,
+    "quelle": "baselabs/bison-1",
+    "text_sha256": "bd914b96f2ca553c34128c512c90a6424a3080a4cf6e6b3266db42ec9577a850"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "chat-qwen-27b",
+  "version": "2026.11.1",
+  "anzeigename": "Qwen Qwen3.8 27B (FP8)",
+  "faehigkeiten": [
+    { "name": "chat.schnell", "kontext": 32768, "sprachen": ["de", "en"] }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "vllm/vllm-openai@sha256:09532aaa219c2cb459dba6690d4aef3feafefff6299460fb3f0097ff5ddaf4d1",
+    "adapter": "vllm",
+    "gesundheit": { "pfad": "/health", "zeit_s": 1200 },
+    "lizenz": { "name": "Apache-2.0", "gewerblich": true, "quelle": "vllm-project/vllm" }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": { "ruhe_gib": 43, "spitze_gib": 44 },
+      "gemessen": "2026-11-27"
+    }
+  ],
+  "quellen": [
+    {
+      "hf": "Qwen/Qwen3.8-27B-FP8",
+      "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+      "sha256": "672384adde9415939da5ed916b6d02e20352aab9158d58fb95cf273de6b82e9e"
+    }
+  ],
+  "lizenz": { "name": "Apache-2.0", "gewerblich": true, "annahme_noetig": false }
+}

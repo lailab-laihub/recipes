@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "diktat-nemotron-transcribe",
+  "version": "2026.12.15",
+  "anzeigename": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B (TensorFold NVFP4)",
+  "faehigkeiten": [
+    {
+      "name": "stt.diktat_de",
+      "sprachen": ["de", "en", "fr", "es", "it"]
+    }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "lab-nemotron-transcribe-tensorfold@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": "nemotron-audio",
+    "gesundheit": { "pfad": "/health", "zeit_s": 300 },
+    "lizenz": {
+      "name": "Apache-2.0 (mit Teilen unter MIT)",
+      "gewerblich": true,
+      "quelle": "lailab-laihub/TensorFold (Basis: ashhart/TensorFold)"
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": { "ruhe_gib": 22, "spitze_gib": 25 }
+    }
+  ],
+  "quellen": [
+    {
+      "rolle": "modell",
+      "hf": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-NVFP4",
+      "revision": "66c6adc4020179567074d0399cda2a4eeb2bb347",
+      "sha256": "c72b225146b1f7c768e16a793f4710a7b34b6d5fe7c142ae952e0eabf3e694e3"
+    }
+  ],
+  "lizenz": {
+    "name": "NVIDIA OpenMDW License Agreement v1.1 (OpenMDW-1.1)",
+    "gewerblich": true,
+    "annahme_noetig": true,
+    "quelle": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-NVFP4",
+    "text_sha256": "18c3a96fd1ee779263aa9210e3d962d5899511890254f3f3efd70ece81d89866"
+  }
+}

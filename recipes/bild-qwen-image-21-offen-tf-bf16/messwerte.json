@@ -1,0 +1,27 @@
+{
+  "rezept": "bild-qwen-image-21-offen-tf-bf16",
+  "stand": "gemessen",
+  "kennwerte": {
+    "laden_s": 13.01,
+    "speicher_ruhe_gib": 27.82,
+    "s_je_bild": 45.312
+  },
+  "speicher_hinweis": "Verlustfreie BF16-Ausführung über tensorfold-native serve auf DGX Spark sm_121 ohne Python/torch.compile-Warmup: 27,82 GiB Gewichte (DiT 13,25 GiB; Spitze laut CUDA-Delta 39,11 GiB) bei 45,31 s Suite-Mittel / 45,815 s Live-HTTP-T2I (v0_cfg cos 0,99989, VAE 55,25 dB PSNR).",
+  "messungen": [
+    {
+      "datum": "2026-12-16",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "precision": "bf16",
+        "steps": 25,
+        "guidance": 5.0,
+        "size": "1360x768"
+      },
+      "ergebnisse": {
+        "laden_s": 13.01,
+        "speicher_ruhe_gib": 27.82,
+        "s_je_bild": 45.312
+      }
+    }
+  ]
+}

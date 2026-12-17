@@ -1,0 +1,60 @@
+{
+  "name": "Wan 2.1 Text zu Video 14B auf ComfyUI",
+  "art": "video",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Kurze Videos aus Text mit Wan 2.1 (14 Mrd. Parameter) von Wan-AI, 480p mit 16 Bildern je Sekunde. ComfyUI läuft als eigener Server; das Abbild baut das Gerät selbst.",
+  "engine": {
+    "name": "ComfyUI v0.48.0",
+    "abbild_hinweis": "Ein Abbild von ComfyUI veröffentlicht Comfy Org nicht. start.sh baut es beim ersten Start aus dem festen Commit (bau/BAUEN.md), mit CUDA 13.0 und Paketen per SHA-256. Der Digest steht erst nach dem ersten gemessenen Bau fest; bis dahin nennt rezept.json einen Platzhalter.",
+    "bau": {
+      "quelle": "https://github.com/Comfy-Org/ComfyUI",
+      "commit": "96489a738aa2b10cf8505d63348543d5d9e0595a",
+      "patches": "keine Änderungen an ComfyUI; Dockerfile und Paketliste von LAI Lab (bau/)",
+      "basis": "nvidia/cuda:13.0.3-base-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "hinweis": "Die Dateien kommen aus Comfy-Org/Wan_2.1_ComfyUI_repackaged, einer Neuverpackung von Wan-AI/Wan2.1-T2V-14B für ComfyUI (BF16, ein Dateiblock statt sechs). Die Prüfsummen gelten für diese Neuverpackung."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell Wan 2.1 T2V 14B",
+      "lizenz": "Apache-2.0",
+      "link": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B/blob/a064a6c71f5be440641209c07bf2a5ce7a2ff5e4/LICENSE.txt",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Neuverpackung für ComfyUI (Comfy-Org/Wan_2.1_ComfyUI_repackaged)",
+      "lizenz": "Apache-2.0 (laut Modellkarte)",
+      "link": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Engine ComfyUI",
+      "lizenz": "GPL-3.0",
+      "link": "https://github.com/Comfy-Org/ComfyUI/blob/96489a738aa2b10cf8505d63348543d5d9e0595a/LICENSE",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "CUDA-Basis im Abbild (nvidia/cuda)",
+      "lizenz": "Bedingungen von NVIDIA",
+      "link": "https://hub.docker.com/r/nvidia/cuda",
+      "annahme": "mit dem Ziehen des Abbilds"
+    },
+    {
+      "bestandteil": "PyTorch mit CUDA-Bibliotheken (Pakete nvidia-*)",
+      "lizenz": "BSD-3-Clause (PyTorch); Bedingungen von NVIDIA (CUDA-Bibliotheken)",
+      "link": "https://github.com/pytorch/pytorch/blob/main/LICENSE",
+      "annahme": "mit dem Laden der Pakete"
+    },
+    {
+      "bestandteil": "Rezept, Startskripte und Dockerfile",
+      "lizenz": "Apache-2.0",
+      "link": "https://www.apache.org/licenses/LICENSE-2.0",
+      "annahme": "nicht nötig"
+    }
+  ],
+  "herkunft": {
+    "rezept": "LAI Lab"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "chat-inkling-2-mini",
+  "version": "2026.12.15",
+  "anzeigename": "Inkling 2 Mini Derisked (Blackfrost AI, Basis Thinking Machines)",
+  "faehigkeiten": [
+    {
+      "name": "chat.schnell",
+      "kontext": 32768,
+      "sprachen": [
+        "de",
+        "en"
+      ]
+    }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "registry.nextgen-systemhaus.de/lai/tensorfold-inkling2@sha256:3e4a283c88ae97df0146eef2cc71decf862a8c37961a2202d029712215ac67af",
+    "vorlage": {
+      "kennung": "tensorfold",
+      "version": "2026.12.1",
+      "sha256": "8ff65d3bef2c5f795c6d5c2861ed6e19803f3e04eb952530b78265550f42d00b"
+    },
+    "parameter": {
+      "parallel": 2,
+      "max_tokens": 8192,
+      "denken": true,
+      "kv_cache": "fp8",
+      "speicher_reserve_gib": 9
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": {
+        "ruhe_gib": 29,
+        "spitze_gib": 40
+      },
+      "gemessen": "2026-12-03"
+    }
+  ],
+  "quellen": [
+    {
+      "rolle": "modell",
+      "hf": "Blackfrost-AI/Inkling-2-Mini-Derisked",
+      "revision": "c352150aacc7d0ca4f6e4f4994cfe39b1077daa8",
+      "sha256": "e1d1d6525a79d180214564537db155b90bb4f2a0c5f035d20c4e5da4f6e9cf3b"
+    },
+    {
+      "rolle": "drafter",
+      "hf": "incoai/Inkling-2-Mini-DFlash2",
+      "revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+      "sha256": "e906253c5a1098656dbbcb3beb97a202b2144c986a4d83434494ec1d2bea7ed2"
+    }
+  ],
+  "lizenz": {
+    "name": "Apache-2.0 mit Model Acceptable Use Policy (Thinking Machines)",
+    "gewerblich": true,
+    "annahme_noetig": true,
+    "quelle": "Blackfrost-AI/Inkling-2-Mini-Derisked (Bedingungen von thinkingmachines/Inkling-2-Mini)",
+    "text_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+}

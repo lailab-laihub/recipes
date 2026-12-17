@@ -1,0 +1,7 @@
+# Wo ComfyUI im Container die Modelldateien findet (--extra-model-paths-config).
+# /models/m: Quelle modell (Comfy-Org/Wan_2.1_ComfyUI_repackaged), Unterordner wie im Repo.
+lab:
+  base_path: /models/m/split_files
+  diffusion_models: diffusion_models
+  text_encoders: text_encoders
+  vae: vae

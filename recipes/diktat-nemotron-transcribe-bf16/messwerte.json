@@ -1,0 +1,6 @@
+{
+  "rezept": "diktat-nemotron-transcribe-bf16",
+  "stand": "nicht gemessen",
+  "messungen": [],
+  "speicher_hinweis": "Speicher 64 GiB in Ruhe und 70 GiB Spitze (62,52 GiB Modellgewicht mit MTP_4BIT=1, 14,31x DE/EN und 19,04x 5-Sprachen-Korpus bei 0/19 Abweichungen zum Original) stammen aus reproduzierten Bare-Metal-Läufen auf dem DGX Spark (siehe berichte/nemotron-transcribe-dgx-spark-tensorfold.md); eine separate Docker-Abnahme folgt gesondert."
+}

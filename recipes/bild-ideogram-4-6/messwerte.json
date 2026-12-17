@@ -1,0 +1,6 @@
+{
+  "rezept": "bild-ideogram-4-6",
+  "stand": "nicht gemessen",
+  "messungen": [],
+  "speicher_hinweis": "Speicher 25 GiB in Ruhe und 28 GiB Spitze (PyTorch FP8 DiT + TextEncoder bzw. ~25,6 GiB in NVFP4 und ~39,2 GiB in BF16) bei ~12,2 s T2I (FP8), ~10,2 s (PyTorch NVFP4) bzw. ~16,7 s (BF16) stammen aus reproduzierten Läufen auf dem DGX Spark (siehe berichte/ideogram-4-6-dgx-spark.md). Für das native Zig/CUDA-TensorFold-Rezept (6,43 s NVFP4 / 14,4–16,4 s BF16) siehe bild-ideogram-4-6-tensorfold."
+}

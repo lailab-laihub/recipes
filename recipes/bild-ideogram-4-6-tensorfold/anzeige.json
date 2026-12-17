@@ -1,0 +1,45 @@
+{
+  "name": "Ideogram 4.6 dev (TensorFold CUDA)",
+  "art": "bild",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Reiner Zig/CUDA-Container ohne Python: 1-Pass-Blackwell-NVFP4 + pre-packed sm_121-MXFP8-FA2 + Sandwich-Fusion + nativer Flux.2-2D-VAE liefern 1024x1024-Bilder in 6,43 s (T2I) bzw. 8,09 s (Edit) bei 19,94 GiB Gewichtsspeicher und 0 s JIT-Warmup (oder Lossless BF16 in 14,4–16,4 s).",
+  "engine": {
+    "name": "TensorFold CUDA (Zig/CUDA nativ, 0 s JIT)",
+    "abbild_hinweis": "Das Abbild kompiliert start.sh direkt aus lailab-laihub/TensorFold (fdd9445) für sm_121; kein Python und kein torch.compile.",
+    "bau": {
+      "quelle": "https://github.com/lailab-laihub/TensorFold",
+      "commit": "fdd9445d1abf1df2982249ebcb8e173399c0888e",
+      "basis": "nvidia/cuda:13.0.1-runtime-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "basis": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+    "hinweis": "Gated Modell auf Hugging Face: Lizenz akzeptieren und HF_TOKEN sowie LIZENZ_ANGENOMMEN=ideogram-4-6-nc setzen. Standard PRECISION=nvfp4 (6,43 s T2I, 8,09 s Edit, 19,94 GiB Gewichte); optional PRECISION=nvfp4-hybrid, PRECISION=nvfp4-sel oder PRECISION=bf16 (komplett verlustfrei, 31,54 GiB, ~14,4–16,4 s T2I)."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell Ideogram 4.6 dev",
+      "lizenz": "Ideogram 4.6 Non-Commercial License Agreement (nicht-kommerziell sowie kommerziell nur unter 1 Mio. USD Jahresumsatz; kein Hosting-/API-Weiterverkauf ohne Vertrag)",
+      "link": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev/blob/3293483fef40536b15b2edbb9696ecb870432493/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL",
+      "annahme": "nötig"
+    },
+    {
+      "bestandteil": "TensorFold Engine (lailab-laihub/TensorFold Fork)",
+      "lizenz": "Apache-2.0 (mit Teilen unter MIT)",
+      "link": "https://github.com/lailab-laihub/TensorFold/commit/fdd9445d1abf1df2982249ebcb8e173399c0888e",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04",
+      "lizenz": "NVIDIA CUDA EULA",
+      "link": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/",
+      "annahme": "mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "rezept": "nextgen Lab — Ideogram 4.6 dev (TensorFold CUDA sm_121)",
+    "quelle": "https://github.com/lailab-laihub/TensorFold",
+    "commit": "fdd9445d1abf1df2982249ebcb8e173399c0888e",
+    "lizenz": "Apache-2.0"
+  }
+}

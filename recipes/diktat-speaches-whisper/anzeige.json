@@ -1,0 +1,43 @@
+{
+  "name": "Whisper large-v3 auf Speaches",
+  "art": "diktat",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Spracherkennung für Diktate auf Deutsch und Englisch: Whisper large-v3 als faster-whisper-Modell, ausgeliefert über das offizielle Abbild von Speaches mit OpenAI-kompatibler Schnittstelle.",
+  "engine": {
+    "name": "Speaches 0.9.0-rc.3 (faster-whisper)",
+    "abbild_groesse_gb": 3.7,
+    "abbild_hinweis": "Tag 0.9.0-rc.3-cuda, hier das Manifest für linux/arm64; der Index aller Plattformen hat den Digest sha256:f4eb14d1c53b19c5bd1f76d10ea9fc10288ceaf82dca09506d3f0ef92ee943de. Ob die CUDA-Teile auf dem GB10 laufen, ist noch nicht gemessen."
+  },
+  "modell": {
+    "hinweis": "Speaches liest Modelle nur aus dem Cache-Aufbau von Hugging Face. start.sh legt die geprüften Dateien dort ab."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell Whisper large-v3 (faster-whisper, Systran)",
+      "lizenz": "MIT",
+      "link": "https://huggingface.co/Systran/faster-whisper-large-v3/blob/edaa852ec7e145841d8ffdb056a99866b5f0a478/README.md",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Engine Speaches",
+      "lizenz": "MIT",
+      "link": "https://github.com/speaches-ai/speaches/blob/24f209c90218187747a9205f0b84bc06b42ce775/LICENSE",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "CUDA-Basis im Abbild (nvidia/cuda)",
+      "lizenz": "Bedingungen von NVIDIA",
+      "link": "https://hub.docker.com/r/nvidia/cuda",
+      "annahme": "mit dem Ziehen des Abbilds"
+    },
+    {
+      "bestandteil": "Rezept und Startskripte",
+      "lizenz": "Apache-2.0",
+      "link": "https://www.apache.org/licenses/LICENSE-2.0",
+      "annahme": "nicht nötig"
+    }
+  ],
+  "herkunft": {
+    "rezept": "LAI Lab"
+  }
+}

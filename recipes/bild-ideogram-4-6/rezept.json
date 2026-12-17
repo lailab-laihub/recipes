@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "bild-ideogram-4-6",
+  "version": "2026.12.16",
+  "anzeigename": "Ideogram 4.6 dev (9.3B DiT + Qwen3-VL, FP8/NVFP4)",
+  "faehigkeiten": [
+    {
+      "name": "bild.erzeugen"
+    }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "lab-ideogram-4-6-cu130@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": "openai-images",
+    "gesundheit": {
+      "pfad": "/health",
+      "zeit_s": 600
+    },
+    "lizenz": {
+      "name": "Apache-2.0",
+      "gewerblich": true,
+      "quelle": "ideogram-oss/ideogram4.6 + nextgen Lab Server/Optimizierungs-Wrapper"
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": {
+        "ruhe_gib": 25,
+        "spitze_gib": 28
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "rolle": "modell",
+      "hf": "ideogram-ai/Ideogram-4.6-dev",
+      "revision": "3293483fef40536b15b2edbb9696ecb870432493",
+      "sha256": "e8484cab90bc0cdc7ca062c1bc34ef9e2138a9885fdfaf68283cc69fe377da0b"
+    }
+  ],
+  "lizenz": {
+    "name": "Ideogram 4.6 Non-Commercial License Agreement",
+    "gewerblich": false,
+    "annahme_noetig": true,
+    "quelle": "ideogram-ai/Ideogram-4.6-dev",
+    "text_sha256": "e964eeed3f8830082eb447afb4353a17969d3463da6c6cb8fad8737551957597"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "Qwen Image 2.1 Uncensored (TensorFold CUDA)",
+  "art": "bild",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Reiner Zig/CUDA-Container für die unzensierte BF16-Basis (step90000) ohne Python: 1-Pass-NVFP4 + MXFP8-FlashAttention-2 + SwiGLU->NVFP4-Fusion + LRU-TE-Cache + nativer Wan2.2-64ch-VAE liefern 1360x768-Bilder in 21,3–21,5 s (25 Steps, CFG 5.0) bzw. 45,3–45,8 s verlustfrei in BF16 (und 4,36 s mit optionalem Turbo8-LoRA).",
+  "engine": {
+    "name": "TensorFold CUDA (Zig/CUDA nativ, 0 s JIT)",
+    "abbild_hinweis": "Das Abbild kompiliert start.sh direkt aus lailab-laihub/TensorFold (fdd9445) für sm_121; kein Python, kein PyTorch, 0 s JIT.",
+    "bau": {
+      "quelle": "https://github.com/lailab-laihub/TensorFold",
+      "commit": "fdd9445d1abf1df2982249ebcb8e173399c0888e",
+      "basis": "nvidia/cuda:13.0.1-runtime-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "basis": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+    "hinweis": "Standard PRECISION=nvfp4 (21,3–21,5 s, 18,48 GiB Gewichte / 3,91 GiB DiT, 25 Steps CFG=5.0); optional PRECISION=nvfp4-hybrid (22,68 s, 6 Edge-Layer BF16), PRECISION=nvfp4-sel (27,69 s) oder PRECISION=bf16 (komplett verlustfrei, 45,3–45,8 s, 27,82 GiB). Optional LORA_PATH für 8-Step-Turbo (4,36 s)."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell Qwen-Image-2.1 (Basis & Uncensored Step-90000 Weights)",
+      "lizenz": "Qwen Research License Agreement (nicht-kommerziell; kommerzielle Nutzung erfordert separate Lizenz von Alibaba/Tongyi)",
+      "link": "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/d26bb61231c349cf6b7896fa83353113880e1ba3/LICENSE",
+      "annahme": "nötig"
+    },
+    {
+      "bestandteil": "Text-Encoder Huihui-Qwen3-VL-8B-Instruct-abliterated",
+      "lizenz": "Apache-2.0 (abgeleitet von Qwen/Qwen3-VL-8B-Instruct)",
+      "link": "https://huggingface.co/huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated/tree/b47a0690b22eaf1d9a63874d967a03781c90f9cf",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "TensorFold Engine (lailab-laihub/TensorFold Fork)",
+      "lizenz": "Apache-2.0 (mit Teilen unter MIT)",
+      "link": "https://github.com/lailab-laihub/TensorFold/commit/fdd9445d1abf1df2982249ebcb8e173399c0888e",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04",
+      "lizenz": "NVIDIA CUDA EULA",
+      "link": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/",
+      "annahme": "mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "rezept": "nextgen Lab — Qwen Image 2.1 Uncensored (TensorFold CUDA sm_121)",
+    "quelle": "https://github.com/lailab-laihub/TensorFold",
+    "commit": "fdd9445d1abf1df2982249ebcb8e173399c0888e",
+    "lizenz": "Apache-2.0"
+  }
+}

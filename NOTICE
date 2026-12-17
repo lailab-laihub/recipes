@@ -1,0 +1,18 @@
+nextgen Lab
+Copyright 2026 RS Innovations GmbH (nextgen Systemhaus)
+
+Dieses Projekt steht unter der Apache License, Version 2.0 (siehe LICENSE).
+
+Rezepte in rezepte/ können auf Arbeit Dritter aufbauen (Engines, Startskripte, Patches,
+Modelle). Jedes Rezept nennt in seiner eigenen README.md, NOTICE oder HERKUNFT.md, woher
+es stammt und unter welcher Lizenz die übernommenen Teile stehen. Diese Lizenzen gelten
+für die übernommenen Teile weiter. Modellgewichte liegen nicht in diesem Repo; für sie
+gilt die Lizenz, die der jeweilige Anbieter festlegt.
+
+Name und Logo „nextgen“, „nextgen Systemhaus“ und „LAI“ sind Kennzeichen der
+RS Innovations GmbH und fallen nicht unter die Apache License (Abschnitt 6 der Lizenz).
+Die Logodateien unter seite/public/marke/ dürfen nur unverändert und nur zur Darstellung
+dieses Projekts verwendet werden.
+
+Schriften: Geist und Geist Mono (Vercel), SIL Open Font License 1.1, eingebunden über
+die npm-Pakete @fontsource-variable/geist und @fontsource-variable/geist-mono.

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "bild-qwen-image-21-offen",
+  "version": "2026.12.16",
+  "anzeigename": "Qwen Image 2.1 Uncensored (7B BF16 Lossless + Blackwell NVFP4/FP8, PyTorch)",
+  "faehigkeiten": [
+    {
+      "name": "bild.erzeugen",
+      "sprachen": [
+        "de",
+        "en"
+      ]
+    }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "lab-qwen-image-21-offen-cu132@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": "comfyui",
+    "gesundheit": {
+      "pfad": "/system_stats",
+      "zeit_s": 300
+    },
+    "parameter": {
+      "precision": "bf16",
+      "te_precision": "bf16",
+      "compile": true,
+      "batched_cfg": "auto",
+      "prefix_cache": true,
+      "turbo_lora": false,
+      "steps_default": 25,
+      "cfg_default": 5.0
+    },
+    "lizenz": {
+      "name": "Apache-2.0",
+      "gewerblich": true,
+      "quelle": "nextgen Lab Standalone QwenImage21 Engine + Dual ComfyUI/OpenAI Server"
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": {
+        "ruhe_gib": 31,
+        "spitze_gib": 32
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "rolle": "modell",
+      "hf": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+      "revision": "79d823a994650dd1d9ba3222f2950a4cc088570a",
+      "sha256": "f0ed1a0e8f352fee052e7e2e1e5274f30b26c22f17d673ccd5130dd33249e457"
+    },
+    {
+      "rolle": "text_encoder",
+      "hf": "huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated",
+      "revision": "b47a0690b22eaf1d9a63874d967a03781c90f9cf",
+      "sha256": "d8b76f31034d10a2f896c010bd0c64450805c1a5a61cc386aba5f6b502039086"
+    },
+    {
+      "rolle": "vae",
+      "hf": "Qwen/Qwen-Image-2.1",
+      "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+      "sha256": "2ad9370544591205a224680527842065eecb0dbe4a2399a1034b89d025146233"
+    }
+  ],
+  "lizenz": {
+    "name": "Qwen Research License Agreement",
+    "gewerblich": false,
+    "annahme_noetig": true,
+    "quelle": "Qwen/Qwen-Image-2.1",
+    "text_sha256": "8dc973f024ff95966bea25866efa443fd16776dcb1001e681e3d467ea572b28d"
+  }
+}

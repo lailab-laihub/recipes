@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "diktat-nemotron-transcribe-bf16",
+  "version": "2026.12.16",
+  "anzeigename": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B (TensorFold BF16 Lossless)",
+  "faehigkeiten": [
+    {
+      "name": "stt.diktat_de",
+      "sprachen": ["de", "en", "fr", "es", "it"]
+    }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "lab-nemotron-transcribe-tensorfold@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": "nemotron-audio",
+    "gesundheit": { "pfad": "/health", "zeit_s": 300 },
+    "lizenz": {
+      "name": "Apache-2.0 (mit Teilen unter MIT)",
+      "gewerblich": true,
+      "quelle": "lailab-laihub/TensorFold (Basis: ashhart/TensorFold)"
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": { "ruhe_gib": 64, "spitze_gib": 70 }
+    }
+  ],
+  "quellen": [
+    {
+      "rolle": "modell",
+      "hf": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "revision": "c889ab03f31f12d73b74227bc56f3d3b22ac1fa6",
+      "sha256": "20de1ecb5f2a3778630f589ef99e59c3e3583d336c14477a9a8f1949aa1d7f7d"
+    }
+  ],
+  "lizenz": {
+    "name": "NVIDIA OpenMDW License Agreement v1.1 (OpenMDW-1.1)",
+    "gewerblich": true,
+    "annahme_noetig": true,
+    "quelle": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "text_sha256": "18c3a96fd1ee779263aa9210e3d962d5899511890254f3f3efd70ece81d89866"
+  }
+}

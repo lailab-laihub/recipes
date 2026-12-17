@@ -1,0 +1,43 @@
+{
+  "name": "Bison 1 (Gemma 4 31B Multimodal Decision, FP8 Quant)",
+  "art": "chat",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Kompakte W8A8-FP8-Variante (Text & Vision über /v1/systemone mit ScaledFP8Linear auf Decoder-Layern, Vision-Tower & SlotLMHead weiter BF16/FP32): ~37,3–40,9 GiB VRAM (−42 %), 100 % Top-1 auf allen 27 Text- und 17 Vision-Checks, 2,43 s Vision-Cache-Hit (+327,8 %).",
+  "engine": {
+    "name": "PyTorch 2.x + Fast Safetensors CUDA Loader + SlotLMHead + FlashAttention + LRU Prefix Cache",
+    "bau": {
+      "quelle": "https://github.com/OmniJev/OneJev",
+      "commit": "81ce62f1597c91e46767d4d02d6ac2e18534fe94",
+      "basis": "nvidia/cuda:13.0.1-runtime-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "basis": "https://huggingface.co/google/gemma-4-31B-it",
+    "hinweis": "FP8-Variante (W8A8 torch._scaled_mm auf language_model.layers, Gemma4VisionModel in BF16): ~37,3–40,9 GiB VRAM statt 66–84 GiB, 100 % Top-1 auf Text und allen 17 Vision-Fragen. Teilt sich die Gewichte mit chat-bison-1."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell baselabs/bison-1",
+      "lizenz": "MIT (Baseten Labs) + Apache-2.0 (Basismodell google/gemma-4-31B-it)",
+      "link": "https://huggingface.co/baselabs/bison-1/blob/bf8350b2c59eb6c36e95d02a2af870aec18724a7/LICENSE",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Inferenz-Basispaket OmniJev/OneJev + Lab-Wrapper",
+      "lizenz": "Apache-2.0",
+      "link": "https://github.com/OmniJev/OneJev",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04",
+      "lizenz": "NVIDIA CUDA End User License Agreement",
+      "link": "https://docs.nvidia.com/cuda/eula/index.html",
+      "annahme": "gilt mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "modell": "https://huggingface.co/baselabs/bison-1",
+    "engine": "https://github.com/OmniJev/OneJev",
+    "lizenz": "Apache-2.0"
+  }
+}

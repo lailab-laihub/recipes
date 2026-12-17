@@ -1,0 +1,6 @@
+{
+  "rezept": "chat-bison-1-fp8",
+  "stand": "nicht gemessen",
+  "messungen": [],
+  "speicher_hinweis": "W8A8-FP8-Modus (PRECISION=fp8, COMPILE=mlp) benötigt 37,31–40,90 GiB VRAM (inkl. Gemma4VisionModel in BF16 und SlotLMHead in FP32) und erzielt 2,43 s Vision-Hit (+327,8 %), 3,69 s Text-Hit (+131,4 %) und 100 % Top-1 auf allen 27 Text- + 17 Vision-Checks (Bare-Metal DGX Spark, siehe berichte/decision-models-bison-elephant-dgx-spark.md)."
+}

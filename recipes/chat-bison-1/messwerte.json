@@ -1,0 +1,6 @@
+{
+  "rezept": "chat-bison-1",
+  "stand": "nicht gemessen",
+  "messungen": [],
+  "speicher_hinweis": "Multimodaler Speicher 64,58–68,17 GiB (Spitze 83,17 GiB bei 12.241 Prefix-Tokens) und Ladezeit 14,9–18,4 s (statt 409,6–416,1 s) in PRECISION=bf16 (bitgenau 1e-6 / 0,0 auf Text & Vision; 3,38 s bzw. 3,05 s Vision-Cache-Hit) sowie 37,31–40,90 GiB in Opt-in PRECISION=fp8 stammen aus reproduzierten Bare-Metal-Läufen auf dem DGX Spark (siehe berichte/decision-models-bison-elephant-dgx-spark.md)."
+}

@@ -1,0 +1,7 @@
+# Wo ComfyUI im Container die Modelldateien findet (--extra-model-paths-config).
+# /models/m: Quelle modell (black-forest-labs/FLUX.1-schnell), /models/text: Quelle textkodierer (comfyanonymous/flux_text_encoders).
+lab:
+  base_path: /models
+  diffusion_models: m
+  vae: m
+  text_encoders: text

@@ -1,0 +1,14 @@
+{
+  "rezept": "video-wan-2-1",
+  "stand": "nicht gemessen",
+  "messungen": [],
+  "kennwerte": {
+    "laden_s": "nicht gemessen",
+    "speicher_ruhe_gib": "nicht gemessen",
+    "speicher_spitze_gib": "nicht gemessen",
+    "s_je_video": "nicht gemessen",
+    "tokens_je_s": "nicht anwendbar",
+    "ttft_s": "nicht anwendbar"
+  },
+  "speicher_hinweis": "Speicher 40 GiB in Ruhe und 60 GiB Spitze sind eine Schätzung: Dateien 37,4 GiB (Wan 2.1 14B in BF16, UMT5-XXL in FP16, VAE), dazu Zwischenwerte für 480p mit bis zu 161 Einzelbildern. Nicht gemessen. Der Messlauf folgt im Spark-Fenster."
+}

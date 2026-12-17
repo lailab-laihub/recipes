@@ -1,0 +1,44 @@
+{
+  "rezept": "bild-qwen-image-21-offen-tf-turbo",
+  "stand": "gemessen",
+  "kennwerte": {
+    "laden_s": 12.76,
+    "speicher_ruhe_gib": 18.48,
+    "s_je_bild": 4.359
+  },
+  "speicher_hinweis": "8-Step-Turbo-LoRA (CFG=1.0, Rank 64) geladen über tensorfold-native serve auf DGX Spark sm_121: 4,359 s je 1360x768-Bild in NVFP4 (18,48 GiB Gewichte; Spitze nicht eigens gemessen, 25-Step-NVFP4 erreicht 29,83 GiB CUDA-Delta, 14,58x Speedup vs. PyTorch Base) bzw. 8,204 s in BF16 (27,82 GiB, SSIM 0,979 vs. PT 8-Step).",
+  "messungen": [
+    {
+      "datum": "2026-12-16",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "precision": "nvfp4",
+        "steps": 8,
+        "guidance": 1.0,
+        "lora": "chatrlabs-omni-turbo-8step-fp32",
+        "size": "1360x768"
+      },
+      "ergebnisse": {
+        "laden_s": 12.76,
+        "speicher_ruhe_gib": 18.48,
+        "s_je_bild": 4.359
+      }
+    },
+    {
+      "datum": "2026-12-16",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121, 128 GiB Unified Memory)",
+      "einstellungen": {
+        "precision": "bf16",
+        "steps": 8,
+        "guidance": 1.0,
+        "lora": "chatrlabs-omni-turbo-8step-fp32",
+        "size": "1360x768"
+      },
+      "ergebnisse": {
+        "laden_s": 12.62,
+        "speicher_ruhe_gib": 27.82,
+        "s_je_bild": 8.204
+      }
+    }
+  ]
+}

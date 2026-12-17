@@ -1,0 +1,52 @@
+{
+  "name": "Fish Audio Drama 3 auf TensorFold",
+  "art": "stimmen",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Sprachausgabe und Stimmklon mit Drama 3 (35 Mrd. Parameter, 3 Mrd. aktiv, Block-FP8-Backbone) über TensorFolds native Zig/CUDA-Engine für Blackwell sm_121. Mit per-128-Block-FP8 auf Dense- und Audio-Tower-Projektionen, asynchronem 16-Frame-Codec und 16-Slot-In-VRAM-Voice-Cache über OpenAI /v1/audio/speech.",
+  "engine": {
+    "name": "TensorFold (tensorfold-native, feat/drama3-gb10-optimized)",
+    "abbild_hinweis": "Das Abbild baut start.sh beim ersten Start auf dem Gerät selbst aus dem festen TensorFold-Commit (bau/BAUEN.md). Ein eigener Bau erhält seinen eigenen Digest.",
+    "bau": {
+      "quelle": "https://github.com/lailab-laihub/TensorFold",
+      "commit": "d51c958b72a74fc1fc37f00c7727168d0a298c0f",
+      "branch": "feat/drama3-gb10-optimized",
+      "patches": "TF_DRAMA_DENSE_FP8=all (16d7f7da) + chunked/async 16-frame Codec in drama_host.zig (d51c958b)",
+      "basis": "nvidia/cuda:13.0.1-devel-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "hinweis": "Originale Block-FP8-Gewichte von Drama 3 (10.240 Experten bleiben vollständig erhalten). Standardmäßig startet die verlustfreie Dense-FP8 + Chunk-16-Konfiguration (~2,11x Echtzeit, 45,53 fps, 26 s Kaltstart, 45,3 GiB Host-Peak)."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell Fish Audio Drama 3",
+      "lizenz": "Fish Audio Community License 1.0",
+      "link": "https://huggingface.co/fishaudio/drama-3/blob/78e5ab79e49aa9a25abe8799eff2c4d73a1c3216/LICENSE",
+      "annahme": "nötig"
+    },
+    {
+      "bestandteil": "Engine TensorFold (feat/drama3-gb10-optimized)",
+      "lizenz": "Apache-2.0 (Teile MIT laut NOTICE)",
+      "link": "https://github.com/lailab-laihub/TensorFold/blob/d51c958b72a74fc1fc37f00c7727168d0a298c0f/LICENSE",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "CUDA-Basis im Abbild (nvidia/cuda)",
+      "lizenz": "Bedingungen von NVIDIA",
+      "link": "https://hub.docker.com/r/nvidia/cuda",
+      "annahme": "mit dem Ziehen des Abbilds"
+    },
+    {
+      "bestandteil": "Rezept und Startskripte",
+      "lizenz": "Apache-2.0",
+      "link": "https://www.apache.org/licenses/LICENSE-2.0",
+      "annahme": "nicht nötig"
+    }
+  ],
+  "herkunft": {
+    "rezept": "nextgen Lab — TensorFold Drama 3 (DGX Spark sm_121)",
+    "quelle": "https://github.com/lailab-laihub/TensorFold/tree/feat/drama3-gb10-optimized",
+    "commit": "d51c958b72a74fc1fc37f00c7727168d0a298c0f",
+    "lizenz": "Apache-2.0"
+  }
+}

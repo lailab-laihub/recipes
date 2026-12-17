@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "bild-flux-schnell",
+  "version": "2026.12.14",
+  "anzeigename": "Black Forest Labs FLUX.1 schnell",
+  "faehigkeiten": [
+    {
+      "name": "bild.erzeugen"
+    }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "lab-comfyui@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": "comfyui",
+    "gesundheit": {
+      "pfad": "/system_stats",
+      "zeit_s": 600
+    },
+    "lizenz": {
+      "name": "GPL-3.0-only",
+      "gewerblich": true,
+      "quelle": "Comfy-Org/ComfyUI",
+      "hinweis": "ComfyUI am Commit 96489a7 (v0.48.0). Das Abbild baut das Gerät selbst (bau/BAUEN.md); der Digest ist bis zum ersten gemessenen Bau ein Platzhalter.",
+      "text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": {
+        "ruhe_gib": 34,
+        "spitze_gib": 40
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "hf": "black-forest-labs/FLUX.1-schnell",
+      "revision": "169573f54945f633efbe126a40a5676b4228363c",
+      "sha256": "413cb583106d07f74bc6abbce1a5464e8ce83833979d217461bd8d8d94ad8b48",
+      "rolle": "modell"
+    },
+    {
+      "hf": "comfyanonymous/flux_text_encoders",
+      "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+      "sha256": "682afb5cbda83db852f85ff7c38fb87d612cec168eaaf45dba1622877ebe802d",
+      "rolle": "textkodierer"
+    }
+  ],
+  "lizenz": {
+    "name": "Apache-2.0",
+    "gewerblich": true,
+    "annahme_noetig": true,
+    "quelle": "black-forest-labs/FLUX.1-schnell",
+    "text_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+}

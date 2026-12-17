@@ -1,0 +1,52 @@
+{
+  "name": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B (BF16 Lossless auf TensorFold)",
+  "art": "diktat",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Vollständig verlustfreies BF16-Zielmodell (Audio-Encoder, Backbone und lm_head 100 % unverändert in BF16) mit entkoppelter 4-Bit-MTP-Draft-Kompression (TF_NEMOTRON_SALM_MTP_4BIT=1) und mehrsprachigem Voll-Vokabular-Draft über OpenAI /v1/audio/transcriptions und /v1/chat/completions.",
+  "engine": {
+    "name": "TensorFold (tensorfold-native) + Dual-Protokoll-Gateway",
+    "abbild_hinweis": "Das Abbild baut start.sh beim ersten Start aus dem festen TensorFold-Commit auf dem Gerät selbst; ein eigener Bau erhält seinen eigenen Digest.",
+    "bau": {
+      "quelle": "https://github.com/lailab-laihub/TensorFold",
+      "commit": "294f893695205c007b504a6e2bf55f12f9f51161",
+      "branch": "feat/nemotron-transcribe-nvfp4",
+      "basis": "nvidia/cuda:13.0.1-devel-ubuntu24.04"
+    }
+  },
+  "modell": {
+    "basis": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "hinweis": "0/19 Zeichen-Abweichungen gegenüber dem unveränderten BF16-Checkpoint auf allen 14 DE/EN-Clips sowie allen 5 Langtexten (DE/EN/FR/ES/IT) inklusive deutscher Ziffern-ITN (15. Dezember 2026, 42,5 %)."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell NVIDIA Nemotron 3.5 Transcribe 30B-A4B (BF16)",
+      "lizenz": "NVIDIA OpenMDW License Agreement v1.1 (OpenMDW-1.1)",
+      "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/blob/c889ab03f31f12d73b74227bc56f3d3b22ac1fa6/LICENSE",
+      "annahme": "nötig"
+    },
+    {
+      "bestandteil": "Engine TensorFold (feat/nemotron-transcribe-nvfp4)",
+      "lizenz": "Apache-2.0 (Teile MIT laut NOTICE)",
+      "link": "https://github.com/lailab-laihub/TensorFold/blob/294f893695205c007b504a6e2bf55f12f9f51161/LICENSE",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Dual-Protokoll-Gateway (gateway/server.py)",
+      "lizenz": "Apache-2.0",
+      "link": "https://www.apache.org/licenses/LICENSE-2.0",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04",
+      "lizenz": "NVIDIA Software License Agreement (CUDA EULA)",
+      "link": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/",
+      "annahme": "gilt mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "rezept": "nextgen Lab — TensorFold Nemotron 3.5 Transcribe BF16 Lossless (DGX Spark sm_121)",
+    "quelle": "https://github.com/lailab-laihub/TensorFold/tree/feat/nemotron-transcribe-nvfp4",
+    "commit": "294f893695205c007b504a6e2bf55f12f9f51161",
+    "lizenz": "Apache-2.0"
+  }
+}

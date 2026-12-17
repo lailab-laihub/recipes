@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "video-wan-2-1",
+  "version": "2026.12.14",
+  "anzeigename": "Wan-AI Wan2.1 T2V 14B",
+  "faehigkeiten": [
+    {
+      "name": "video.erzeugen"
+    }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "lab-comfyui@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": "comfyui",
+    "gesundheit": {
+      "pfad": "/system_stats",
+      "zeit_s": 600
+    },
+    "lizenz": {
+      "name": "GPL-3.0-only",
+      "gewerblich": true,
+      "quelle": "Comfy-Org/ComfyUI",
+      "hinweis": "ComfyUI am Commit 96489a7 (v0.48.0). Das Abbild baut das Gerät selbst (bau/BAUEN.md); der Digest ist bis zum ersten gemessenen Bau ein Platzhalter.",
+      "text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": {
+        "ruhe_gib": 40,
+        "spitze_gib": 60
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "hf": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "revision": "d6258323e18f14c60d37899da97ca555f3118259",
+      "sha256": "59826837b58bd6c4897ca1ce408ddf852ba5b4a2632bab243334e2f20c523261",
+      "rolle": "modell"
+    }
+  ],
+  "lizenz": {
+    "name": "Apache-2.0",
+    "gewerblich": true,
+    "annahme_noetig": false,
+    "quelle": "Wan-AI/Wan2.1-T2V-14B",
+    "text_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+}
