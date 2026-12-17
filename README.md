@@ -1,43 +1,76 @@
 # LAI Lab Model Recipes
 
-Open-source launchers, Dockerfiles, pinned Hugging Face revisions, checksums, and hardware benchmarks for running local AI models on NVIDIA DGX Spark (`GB10`, `aarch64`, `sm_121`) and OpenAI-compatible Linux hosts.
+Open-source launchers, Dockerfiles, pinned Hugging Face revisions, SHA-256 checksums, and reproducible benchmarks for running local AI models on **NVIDIA DGX Spark (`GB10`, `aarch64`, `sm_121`)** and OpenAI-compatible Linux hosts.
 
-- **Website & Benchmarks:** https://lai-lab.net
-- **Optimized Inference Fork (TensorFold):** https://github.com/lailab-laihub/TensorFold
-- **License:** [Apache License 2.0](./LICENSE) for scripts and recipes ([NOTICE](./NOTICE)). Model weights keep their own upstream licenses.
+[![Website](https://img.shields.io/badge/Website-lai--lab.net-0A192F?style=flat-square)](https://lai-lab.net) [![TensorFold Fork](https://img.shields.io/badge/Engine-lailab--laihub%2FTensorFold-F97316?style=flat-square)](https://github.com/lailab-laihub/TensorFold) [![License](https://img.shields.io/badge/License-Apache--2.0-2EA44F?style=flat-square)](./LICENSE)
 
-## Recipes (21)
+- **Interactive Model Catalog & Benchmarks:** https://lai-lab.net
+- **Optimized Native CUDA Engine Fork (`sm_121`):** https://github.com/lailab-laihub/TensorFold
+- **Safety First:** Every launcher supports `DRY_RUN=1` (inspect changes & licenses) and `CHECK_ACCESS=1` (verify Hugging Face access without downloading weights).
 
-| Recipe (`kennung`) | Model | Engine | RAM (Needed / Peak) | Upstream Weights |
-| --- | --- | --- | --- | --- |
-| [`bild-flux-schnell`](./recipes/bild-flux-schnell/) (`2026.12.14`) | Black Forest Labs FLUX.1 schnell | comfyui | ? / ? GiB | — |
-| [`bild-ideogram-4-6`](./recipes/bild-ideogram-4-6/) (`2026.12.16`) | Ideogram 4.6 dev (9.3B DiT + Qwen3-VL, FP8/NVFP4) | openai-images | ? / ? GiB | — |
-| [`bild-ideogram-4-6-tensorfold`](./recipes/bild-ideogram-4-6-tensorfold/) (`2026.12.16`) | Ideogram 4.6 dev (TensorFold CUDA NVFP4 + BF16 Lossless) | openai-images | ? / ? GiB | — |
-| [`bild-ideogram-4-6-tf-bf16`](./recipes/bild-ideogram-4-6-tf-bf16/) (`2026.12.16`) | Ideogram 4.6 dev (TensorFold CUDA BF16 Lossless) | openai-images | ? / ? GiB | — |
-| [`bild-qwen-image-21-offen`](./recipes/bild-qwen-image-21-offen/) (`2026.12.16`) | Qwen Image 2.1 Uncensored (7B BF16 Lossless + Blackwell NVFP4/FP8, PyTorch) | comfyui | ? / ? GiB | — |
-| [`bild-qwen-image-21-offen-tensorfold`](./recipes/bild-qwen-image-21-offen-tensorfold/) (`2026.12.16`) | Qwen Image 2.1 Uncensored (TensorFold CUDA NVFP4 + BF16 Lossless) | openai-images | ? / ? GiB | — |
-| [`bild-qwen-image-21-offen-tf-bf16`](./recipes/bild-qwen-image-21-offen-tf-bf16/) (`2026.12.16`) | Qwen Image 2.1 Uncensored (TensorFold CUDA BF16 Lossless) | openai-images | ? / ? GiB | — |
-| [`bild-qwen-image-21-offen-tf-turbo`](./recipes/bild-qwen-image-21-offen-tf-turbo/) (`2026.12.16`) | Qwen Image 2.1 Uncensored (TensorFold CUDA Turbo 8-Step LoRA) | openai-images | ? / ? GiB | — |
-| [`chat-bison-1`](./recipes/chat-bison-1/) (`2026.12.16`) | Bison 1 (Gemma 4 31B Multimodal Decision, BF16 Lossless) | baseten-systemone | ? / ? GiB | — |
-| [`chat-bison-1-fp8`](./recipes/chat-bison-1-fp8/) (`2026.12.16`) | Bison 1 Multimodal (Gemma 4 31B, FP8 Quant) | baseten-systemone | ? / ? GiB | — |
-| [`chat-elephant-1`](./recipes/chat-elephant-1/) (`2026.12.16`) | Elephant 1 (Qwen3.5-9B Multimodal Decision, BF16 Lossless) | baseten-systemone | ? / ? GiB | — |
-| [`chat-elephant-1-fp8`](./recipes/chat-elephant-1-fp8/) (`2026.12.16`) | Elephant 1 Multimodal (Qwen3.5-9B, FP8 Quant) | baseten-systemone | ? / ? GiB | — |
-| [`chat-inkling-2-mini`](./recipes/chat-inkling-2-mini/) (`2026.12.15`) | Inkling 2 Mini Derisked (Blackfrost AI, Basis Thinking Machines) | {'kennung': 'tensorfold', 'version': '2026.12.1', 'sha256': '8ff65d3bef2c5f795c6d5c2861ed6e19803f3e04eb952530b78265550f42d00b'} | ? / ? GiB | — |
-| [`chat-inkling-2-mini-original`](./recipes/chat-inkling-2-mini-original/) (`2026.12.15`) | Inkling 2 Mini (Thinking Machines) | {'kennung': 'tensorfold', 'version': '2026.12.1', 'sha256': '8ff65d3bef2c5f795c6d5c2861ed6e19803f3e04eb952530b78265550f42d00b'} | ? / ? GiB | — |
-| [`chat-ovis-ocr-3`](./recipes/chat-ovis-ocr-3/) (`2026.12.16`) | OvisOCR3 (Qwen3.5-0.8B Vision-OCR, TensorFold BF16 Lossless + TC-Vision) | openai-vision | ? / ? GiB | — |
-| [`chat-qwen-27b`](./recipes/chat-qwen-27b/) (`2026.11.1`) | Qwen Qwen3.8 27B (FP8) | vllm | ? / ? GiB | — |
-| [`diktat-nemotron-transcribe`](./recipes/diktat-nemotron-transcribe/) (`2026.12.15`) | NVIDIA Nemotron 3.5 Transcribe 30B-A4B (TensorFold NVFP4) | nemotron-audio | ? / ? GiB | — |
-| [`diktat-nemotron-transcribe-bf16`](./recipes/diktat-nemotron-transcribe-bf16/) (`2026.12.16`) | NVIDIA Nemotron 3.5 Transcribe 30B-A4B (TensorFold BF16 Lossless) | nemotron-audio | ? / ? GiB | — |
-| [`diktat-speaches-whisper`](./recipes/diktat-speaches-whisper/) (`2026.12.14`) | OpenAI Whisper large-v3 (faster-whisper, Systran) | stt | ? / ? GiB | — |
-| [`stimmen-fish-speech`](./recipes/stimmen-fish-speech/) (`2026.12.16`) | Fish Audio Drama 3 (TensorFold Lossless FP8) | fish-tts | ? / ? GiB | — |
-| [`video-wan-2-1`](./recipes/video-wan-2-1/) (`2026.12.14`) | Wan-AI Wan2.1 T2V 14B | comfyui | ? / ? GiB | — |
+## Published Recipes (21)
 
-## Quick Start (Always Inspect First)
+### Image
+
+| Model | Quality | Engine | Needed / Peak RAM | Recipe (`GitHub`) | Live Model Card |
+| --- | --- | --- | --- | --- | --- |
+| **Black Forest Labs FLUX.1 schnell** | — | comfyui | — | [`recipes/image-flux-1`](./recipes/image-flux-1/) (`2026.12.14`) | — |
+| **Ideogram 4.6 dev** | FP8 | PyTorch | — | [`recipes/ideogram-4-6`](./recipes/ideogram-4-6/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/ideogram-4-6/) |
+| **Ideogram 4.6 dev** | NVFP4 | TensorFold | — | [`recipes/ideogram-4-6-tensorfold`](./recipes/ideogram-4-6-tensorfold/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/ideogram-4-6-tensorfold/) |
+| **Ideogram 4.6 dev** | Lossless | TensorFold | — | [`recipes/ideogram-4-6-tensorfold-bf16`](./recipes/ideogram-4-6-tensorfold-bf16/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/ideogram-4-6-tensorfold-bf16/) |
+| **Qwen Image 2.1 Uncensored** | Lossless | PyTorch | — | [`recipes/qwen-image-2-1-uncensored`](./recipes/qwen-image-2-1-uncensored/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/qwen-image-2-1-uncensored/) |
+| **Qwen Image 2.1 Uncensored** | NVFP4 | TensorFold | — | [`recipes/qwen-image-2-1-uncensored-tensorfold`](./recipes/qwen-image-2-1-uncensored-tensorfold/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/qwen-image-2-1-uncensored-tensorfold/) |
+| **Qwen Image 2.1 Uncensored** | Lossless | TensorFold | — | [`recipes/qwen-image-2-1-uncensored-tensorfold-bf16`](./recipes/qwen-image-2-1-uncensored-tensorfold-bf16/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/qwen-image-2-1-uncensored-tensorfold-bf16/) |
+| **Qwen Image 2.1 Uncensored** | Turbo | TensorFold | — | [`recipes/qwen-image-2-1-uncensored-tensorfold-turbo`](./recipes/qwen-image-2-1-uncensored-tensorfold-turbo/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/qwen-image-2-1-uncensored-tensorfold-turbo/) |
+
+### Speech
+
+| Model | Quality | Engine | Needed / Peak RAM | Recipe (`GitHub`) | Live Model Card |
+| --- | --- | --- | --- | --- | --- |
+| **Drama 3** | Lossless | TensorFold | — | [`recipes/drama-3`](./recipes/drama-3/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/drama-3/) |
+| **Nemotron 3.5 Transcribe** | NVFP4 | TensorFold | — | [`recipes/nemotron-transcribe`](./recipes/nemotron-transcribe/) (`2026.12.15`) | [`lai-lab.net`](https://lai-lab.net/models/nemotron-transcribe/) |
+| **Nemotron 3.5 Transcribe** | Lossless | TensorFold | — | [`recipes/nemotron-transcribe-bf16`](./recipes/nemotron-transcribe-bf16/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/nemotron-transcribe-bf16/) |
+| **OpenAI Whisper large-v3 (faster-whisper, Systran)** | — | stt | — | [`recipes/transcription-speaches-whisper`](./recipes/transcription-speaches-whisper/) (`2026.12.14`) | — |
+
+### OCR
+
+| Model | Quality | Engine | Needed / Peak RAM | Recipe (`GitHub`) | Live Model Card |
+| --- | --- | --- | --- | --- | --- |
+| **OvisOCR3** | Lossless | TensorFold | — | [`recipes/ovis-ocr-3`](./recipes/ovis-ocr-3/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/ovis-ocr-3/) |
+
+### Decision
+
+| Model | Quality | Engine | Needed / Peak RAM | Recipe (`GitHub`) | Live Model Card |
+| --- | --- | --- | --- | --- | --- |
+| **Bison 1** | Lossless | PyTorch | — | [`recipes/bison-1`](./recipes/bison-1/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/bison-1/) |
+| **Bison 1** | FP8 | PyTorch | — | [`recipes/bison-1-fp8`](./recipes/bison-1-fp8/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/bison-1-fp8/) |
+| **Elephant 1** | Lossless | PyTorch | — | [`recipes/elephant-1`](./recipes/elephant-1/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/elephant-1/) |
+| **Elephant 1** | FP8 | PyTorch | — | [`recipes/elephant-1-fp8`](./recipes/elephant-1-fp8/) (`2026.12.16`) | [`lai-lab.net`](https://lai-lab.net/models/elephant-1-fp8/) |
+
+### Chat
+
+| Model | Quality | Engine | Needed / Peak RAM | Recipe (`GitHub`) | Live Model Card |
+| --- | --- | --- | --- | --- | --- |
+| **Inkling 2 Mini (Thinking Machines)** | — | — | — | [`recipes/inkling-2-mini-original`](./recipes/inkling-2-mini-original/) (`2026.12.15`) | — |
+| **Inkling 2 Mini Derisked** | FP8 KV | TensorFold | — | [`recipes/inkling-2-mini-derisked`](./recipes/inkling-2-mini-derisked/) (`2026.12.15`) | [`lai-lab.net`](https://lai-lab.net/models/inkling-2-mini-derisked/) |
+| **Qwen Qwen3.8 27B (FP8)** | — | vllm | — | [`recipes/chat-qwen-27b`](./recipes/chat-qwen-27b/) (`2026.11.1`) | — |
+
+### Video
+
+| Model | Quality | Engine | Needed / Peak RAM | Recipe (`GitHub`) | Live Model Card |
+| --- | --- | --- | --- | --- | --- |
+| **Wan-AI Wan2.1 T2V 14B** | — | comfyui | — | [`recipes/video-wan-2-1`](./recipes/video-wan-2-1/) (`2026.12.14`) | — |
+
+## Quick Start
 
 ```bash
 git clone https://github.com/lailab-laihub/recipes.git
-cd recipes/recipes/<recipe-id>
-DRY_RUN=1 bash start.sh      # inspect downloads, licenses and ports
-CHECK_ACCESS=1 bash start.sh # verify pinned Hugging Face files without downloading weights
-bash start.sh                # start local server; stop anytime with: bash stop.sh
+cd recipes/recipes/<recipe-slug>
+DRY_RUN=1 bash start.sh       # preview downloads, license terms and local ports
+CHECK_ACCESS=1 bash start.sh  # check pinned Hugging Face files without downloading weights
+bash start.sh                 # launch local OpenAI-compatible server; stop anytime with: bash stop.sh
 ```
+
+## Licensing
+
+Recipe scripts, Dockerfiles and build patches in this repository are licensed under the [Apache License 2.0](./LICENSE) (see [NOTICE](./NOTICE)). Downstream model weights and third-party inference engines retain their own upstream licenses, copies of which live in each recipe's `lizenzen/` directory.
