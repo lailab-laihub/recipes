@@ -1,0 +1,44 @@
+{
+  "rezept": "chat-mistral-5-nano-tf-40g",
+  "stand": "gemessen",
+  "kennwerte": {
+    "tokens_je_s": 58.11,
+    "ttft_s": 0.291,
+    "laden_s": 19.31,
+    "speicher_ruhe_gib": 38.56
+  },
+  "speicher_hinweis": "38,56 GiB GPU-Gewichte (MXFP8-Trunk + alle 512/512 Experten in 3-Bit H3-PRMT ohne Pruning, 0 B Extra-Disk) + KV/Prefix-Cache/Graph-Overhead = 45,1 GiB Peak-RAM (76,5 GiB frei für Co-Hosting!). Wave-5: 58,11 tok/s c=1 (Peak 67,07), 114,82 tok/s c=4, 163,91 tok/s c=8, 1074,4 tok/s 4k-Prefill, 4/5 Hard-Coding-Suites (19/19 Unit-Tests).",
+  "messungen": [
+    {
+      "datum": "2026-12-18",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121a, 121 GiB Unified Memory)",
+      "einstellungen": {
+        "engine": "tf-mistral5@3bbd19da",
+        "quant": "h3",
+        "expert_map": null,
+        "mtp": 3,
+        "draft_vocab": 98304,
+        "prefix_cache": true,
+        "max_seq": 8192,
+        "ssd_experts": false
+      },
+      "ergebnisse": {
+        "tokens_je_s": 58.11,
+        "tokens_je_s_median": 58.11,
+        "tokens_je_s_mean": 57.28,
+        "tokens_je_s_peak": 67.07,
+        "multistream_c4_warm_agg_tok_s": 114.82,
+        "multistream_c4_per_stream_tok_s": 32.59,
+        "multistream_c8_warm_agg_tok_s": 163.91,
+        "multistream_c8_per_stream_tok_s": 21.79,
+        "prefill_4k_tok_s": 1074.4,
+        "prefill_4k_ttft_s": 3.59,
+        "ttft_s": 0.291,
+        "laden_s": 19.31,
+        "speicher_ruhe_gib": 38.56,
+        "speicher_spitze_gib": 45.1,
+        "iq_score_10": 4
+      }
+    }
+  ]
+}

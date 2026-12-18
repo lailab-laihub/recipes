@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "rezept": "chat-mistral-5-nano-tf",
+  "version": "2026.12.18",
+  "anzeigename": "Mistral 5 NemoChonk Nano (95B-A7B · TensorFold CUDA Lossless)",
+  "faehigkeiten": [
+    {
+      "name": "chat",
+      "kontext": 32768,
+      "sprachen": [
+        "de",
+        "en",
+        "fr",
+        "es",
+        "it"
+      ]
+    }
+  ],
+  "engine": {
+    "art": "container",
+    "abbild": "lab-mistral5-tensorfold@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "adapter": "openai-chat",
+    "gesundheit": {
+      "pfad": "/health",
+      "zeit_s": 180
+    },
+    "parameter": {
+      "quant": "lossless",
+      "mtp": 3,
+      "draft_vocab": 98304,
+      "max_seq": 32768,
+      "prefix_cache": true,
+      "ssd_experts": false
+    },
+    "lizenz": {
+      "name": "Apache-2.0 (mit Teilen unter MIT)",
+      "gewerblich": true,
+      "quelle": "lailab-laihub/TensorFold (Basis: ashhart/TensorFold)"
+    }
+  },
+  "hardware": [
+    {
+      "profil": "unified-arm64",
+      "speicher": {
+        "ruhe_gib": 54.0,
+        "spitze_gib": 60.8
+      },
+      "gemessen": "2026-12-18"
+    }
+  ],
+  "quellen": [
+    {
+      "rolle": "modell",
+      "hf": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "revision": "734979ee6f2e51b194a223139ce58b00f7a6dde2",
+      "sha256": "f18b9b8a235a4864966a66cc40a1ce1c68e356562780b1d9c0d2f6416b7d7e93"
+    }
+  ],
+  "lizenz": {
+    "name": "Mistral 5 Ecosystem Open-Weight License",
+    "gewerblich": true,
+    "annahme_noetig": true,
+    "quelle": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "text_sha256": "6fe2ba6703c7530629e338d7e6cbb5e31a3bce8140872798fd75f21f2f70d38b"
+  }
+}

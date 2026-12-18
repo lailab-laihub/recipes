@@ -1,0 +1,46 @@
+{
+  "name": "Mistral 5 NemoChonk Nano 95B (40 GiB Compact · Zero-Pruning H3-512)",
+  "art": "chat",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Kompaktes Co-Hosting mit 76,5 GiB freiem Spark-RAM: 38,56 GiB Gewichte / 45,1 GiB Peak-RAM OHNE Experten-Pruning (alle 512/512 Experten in 3-Bit H3-PRMT) + Wave-5 GPU-Prefix-Cache & H3-Multistream: 58,11 tok/s c=1 Median (67,07 Peak), 114,82 tok/s bei c=4 & 163,91 tok/s bei c=8, 1074,4 tok/s 4k-Prefill (3,59 s TTFT) & 4/5 volle Coding-Suites (19/19 Unit-Tests).",
+  "engine": {
+    "name": "TensorFold CUDA (tf-mistral5, Zig 0.17 + sm_121a, Zero-Python)",
+    "bau": {
+      "quelle": "https://github.com/lailab-laihub/TensorFold",
+      "branch": "feat/mistral5-nemochonk-cuda",
+      "commit": "b05249c925fccc1cca76031f7902e8f22b66b83a",
+      "basis": "nvidia/cuda:13.0.1-runtime-ubuntu24.04"
+    },
+    "abbild_hinweis": "Das Abbild kompiliert start.sh direkt aus lailab-laihub/TensorFold (b05249c9) für sm_121a; kein Python, kein PyTorch, 0 s JIT."
+  },
+  "modell": {
+    "basis": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "hinweis": "Zero-Pruning H3-512 (alle 512/512 Experten in 3-Bit Gaussian Lloyd-Max 14,64 dB SQNR) spart ~16 GiB RAM gegenüber Lossless (76,5 GiB frei auf DGX Spark) und behält 4/5 Coding-Suites (19/19 Tests). Hinweis: Für 6/6 strikte Fair-Bench-Parität (inkl. JSON/4k-Needle) stehen Lossless (60,8 GiB) und MXFP8-Full (59,2 GiB) bereit."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell Mistral 5 NemoChonk Nano (Gewichte & Tekken v15 Tokenizer)",
+      "lizenz": "Mistral 5 Ecosystem Open-Weight License (modifizierte MIT-Lizenz; kommerzielle Grenze 1 Mrd. USD/Jahr bzw. MaaS-Regelung)",
+      "link": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/734979ee6f2e51b194a223139ce58b00f7a6dde2/LICENSE.md",
+      "annahme": "nötig"
+    },
+    {
+      "bestandteil": "TensorFold CUDA Engine (lailab-laihub/TensorFold@b05249c9)",
+      "lizenz": "Apache-2.0 (mit Teilen unter MIT)",
+      "link": "https://github.com/lailab-laihub/TensorFold/commit/b05249c925fccc1cca76031f7902e8f22b66b83a",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04",
+      "lizenz": "NVIDIA CUDA EULA",
+      "link": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/",
+      "annahme": "mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "rezept": "nextgen Lab — Mistral 5 NemoChonk Nano 95B (40 GiB Compact · Zero-Pruning H3-512)",
+    "quelle": "https://github.com/lailab-laihub/recipes",
+    "commit": "b05249c925fccc1cca76031f7902e8f22b66b83a",
+    "lizenz": "Apache-2.0"
+  }
+}

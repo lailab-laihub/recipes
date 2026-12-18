@@ -1,0 +1,47 @@
+{
+  "rezept": "chat-mistral-5-nano-tf",
+  "stand": "gemessen",
+  "kennwerte": {
+    "tokens_je_s": 63.96,
+    "ttft_s": 0.299,
+    "laden_s": 16.38,
+    "speicher_ruhe_gib": 53.95
+  },
+  "speicher_hinweis": "53,95 GiB GPU-Gewichte (In-Place-Transponierung w2 -> w2_col eliminiert 22,3 GiB Duplikat!) + KV-Cache + Prefix-Cache + CUDA-Graphs = 60,8 GiB Peak-RAM auf DGX Spark (60,8 GiB frei!). Wave-6 (b05249c9): 128-Row Unified LJF FC1, 512t 16-Warp V5b Sparse-FC2, Fused wideWriteReadRms/Dual (−92 Launches/Zyklus), Prompt-Aware MTP+N-Gram Consensus (bis 108,0 tok/s Code-Refactor-Copy!) & c=4 Batched-MTP CUDA-Graphs. 100 % bit-exakt verlustfrei: 16/16 PyTorch, 128/128 MTP, 6/6 Wave-2C SHA-256, 3/3 Cold==Warm GPU-Prefix-Cache (4,49 s -> 42,6 ms = 105,3×!), 4/4 & 8/8 Solo==Burst, 9/10 Hard-IQ.",
+  "messungen": [
+    {
+      "datum": "2026-12-18",
+      "geraet": "NVIDIA DGX Spark (GB10, sm_121a, 121 GiB Unified Memory)",
+      "einstellungen": {
+        "engine": "tf-mistral5@b05249c9",
+        "quant": "lossless",
+        "mtp": 3,
+        "draft_vocab": 98304,
+        "prefix_cache": true,
+        "max_seq": 32768,
+        "ssd_experts": false
+      },
+      "ergebnisse": {
+        "tokens_je_s": 63.96,
+        "tokens_je_s_median": 63.96,
+        "tokens_je_s_mean": 60.55,
+        "tokens_je_s_peak": 69.79,
+        "code_refactor_copy_tok_s": 108.0,
+        "multistream_c4_cold_agg_tok_s": 104.98,
+        "multistream_c4_warm_agg_tok_s": 114.67,
+        "multistream_c4_per_stream_tok_s": 33.77,
+        "multistream_c8_cold_agg_tok_s": 146.52,
+        "multistream_c8_warm_agg_tok_s": 165.88,
+        "multistream_c8_per_stream_tok_s": 22.38,
+        "prefill_4k_tok_s": 1079.4,
+        "prefill_4k_ttft_s": 3.58,
+        "prefix_cache_exact_38k_ttft_ms": 42.6,
+        "ttft_s": 0.299,
+        "laden_s": 16.38,
+        "speicher_ruhe_gib": 53.95,
+        "speicher_spitze_gib": 60.8,
+        "iq_score_10": 9
+      }
+    }
+  ]
+}

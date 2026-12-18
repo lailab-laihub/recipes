@@ -1,0 +1,46 @@
+{
+  "name": "Mistral 5 NemoChonk Nano (TensorFold CUDA Lossless)",
+  "art": "chat",
+  "geraeteklasse": "DGX Spark",
+  "kurz": "Reine Zig/CUDA-Engine ohne Python für Mistral 5 NemoChonk Nano (95B-A7B MXFP4, Wave-6 mit 128-Row Unified LJF FC1, 512t 16-Warp V5b Sparse-FC2, Fused wideWriteReadRms/Dual −92 Launches/Zyklus, Prompt-Aware MTP+N-Gram Consensus, c=4 MTP CUDA-Graphs & 8-Slot GPU-Prefix-Cache): 63,96 tok/s c=1 Median (Peak 69,79 · Code-Refactor-Copy 108,0 tok/s!), 105,0–114,7 tok/s bei c=4 & 146,5–165,9 tok/s bei c=8, 1079 tok/s 4k-Prefill (Warm-Repeat 42,6 ms = 105,3×!), nur 60,8 GiB Peak-RAM (60,8 GiB frei!) & 100 % bit-exakt verlustfrei.",
+  "engine": {
+    "name": "TensorFold CUDA (tf-mistral5, Zig 0.17 + sm_121a, Zero-Python)",
+    "bau": {
+      "quelle": "https://github.com/lailab-laihub/TensorFold",
+      "branch": "feat/mistral5-nemochonk-cuda",
+      "commit": "b05249c925fccc1cca76031f7902e8f22b66b83a",
+      "basis": "nvidia/cuda:13.0.1-runtime-ubuntu24.04"
+    },
+    "abbild_hinweis": "Das Abbild kompiliert start.sh direkt aus lailab-laihub/TensorFold (b05249c9) für sm_121a; kein Python, kein PyTorch, 0 s JIT."
+  },
+  "modell": {
+    "basis": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "hinweis": "Hybrid-Architektur (32× GDP + 8× DSA Sparse MQA + 28× Shortcut Latent MXFP4-MoE + 4× Dense + 3-Token MTP, Tekken v15). Zero-Python Text/Reasoning-Engine inkl. 8-Slot bit-exaktem GPU-Prefix-Cache; für Pixtral Vision, Tool-Calling und >4k-Prefill steht ergänzend chat-mistral-5-nano (vLLM) bereit."
+  },
+  "lizenzen": [
+    {
+      "bestandteil": "Modell Mistral 5 NemoChonk Nano (Gewichte & Tekken v15 Tokenizer)",
+      "lizenz": "Mistral 5 Ecosystem Open-Weight License (modifizierte MIT-Lizenz; kommerzielle Grenze 1 Mrd. USD/Jahr bzw. MaaS-Regelung)",
+      "link": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/734979ee6f2e51b194a223139ce58b00f7a6dde2/LICENSE.md",
+      "annahme": "nötig"
+    },
+    {
+      "bestandteil": "TensorFold CUDA Engine (lailab-laihub/TensorFold@b05249c9)",
+      "lizenz": "Apache-2.0 (mit Teilen unter MIT)",
+      "link": "https://github.com/lailab-laihub/TensorFold/commit/b05249c925fccc1cca76031f7902e8f22b66b83a",
+      "annahme": "nicht nötig"
+    },
+    {
+      "bestandteil": "Basisabbild nvidia/cuda:13.0.1-runtime-ubuntu24.04",
+      "lizenz": "NVIDIA CUDA EULA",
+      "link": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/",
+      "annahme": "mit dem Start des Abbilds"
+    }
+  ],
+  "herkunft": {
+    "rezept": "nextgen Lab — Mistral 5 NemoChonk Nano (TensorFold CUDA Lossless)",
+    "quelle": "https://github.com/lailab-laihub/recipes",
+    "commit": "b05249c925fccc1cca76031f7902e8f22b66b83a",
+    "lizenz": "Apache-2.0"
+  }
+}

@@ -8,7 +8,7 @@ Open-source launchers, Dockerfiles, pinned Hugging Face revisions, SHA-256 check
 - **Optimized Native CUDA Engine Fork (`sm_121`):** https://github.com/lailab-laihub/TensorFold
 - **Safety First:** Every launcher supports `DRY_RUN=1` (inspect changes & licenses) and `CHECK_ACCESS=1` (verify Hugging Face access without downloading weights).
 
-## Published Recipes (24)
+## Published Recipes (27)
 
 ### Image
 
@@ -53,6 +53,9 @@ Open-source launchers, Dockerfiles, pinned Hugging Face revisions, SHA-256 check
 | --- | --- | --- | --- | --- | --- |
 | **Inkling 2 Mini (Thinking Machines)** | — | — | — | [`recipes/inkling-2-mini-original`](./recipes/inkling-2-mini-original/) (`2026.12.15`) | — |
 | **Inkling 2 Mini Derisked** | FP8 KV | TensorFold | — | [`recipes/inkling-2-mini-derisked`](./recipes/inkling-2-mini-derisked/) (`2026.12.15`) | [`lai-lab.net`](https://lai-lab.net/models/inkling-2-mini-derisked/) |
+| **Mistral 5 NemoChonk Nano** | Lossless | TensorFold | — | [`recipes/mistral-5-nano-tensorfold`](./recipes/mistral-5-nano-tensorfold/) (`2026.12.18`) | [`lai-lab.net`](https://lai-lab.net/models/mistral-5-nano-tensorfold/) |
+| **Mistral 5 NemoChonk Nano** | 40G Compact | TensorFold | — | [`recipes/mistral-5-nano-tensorfold-40g`](./recipes/mistral-5-nano-tensorfold-40g/) (`2026.12.18`) | [`lai-lab.net`](https://lai-lab.net/models/mistral-5-nano-tensorfold-40g/) |
+| **Mistral 5 NemoChonk Nano** | MXFP8-Full | TensorFold | — | [`recipes/mistral-5-nano-tensorfold-mxfp8`](./recipes/mistral-5-nano-tensorfold-mxfp8/) (`2026.12.18`) | [`lai-lab.net`](https://lai-lab.net/models/mistral-5-nano-tensorfold-mxfp8/) |
 | **Qwen Qwen3.8 27B (FP8)** | — | vllm | — | [`recipes/chat-qwen-27b`](./recipes/chat-qwen-27b/) (`2026.11.1`) | — |
 
 ### Video
